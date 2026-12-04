@@ -1685,3 +1685,57 @@ h3 { font-family: var(--display); letter-spacing: -0.01em; }
   .pc-tl, .pc-bl { border-left-color: var(--grey); }
   .season-grid { grid-template-columns: 1fr; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   BROCHURE ALIGNMENT (MILEXPRO Intro Pamphlet v2.1, 12/2026)
+   Anton display, Inter body, orange accent word, square bullets.
+   Layout untouched; this block only overrides type + accents.
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+/* Anton ships one weight; stop browsers from faux-bolding it */
+body { font-synthesis: none; font-size: 1rem; line-height: 1.6; }
+
+/* Headlines: tall condensed caps, tight leading, like the brochure */
+.display, .hero-title, h3, .footer-display, .stat-number, .giant-num,
+.threat-num, .tile-big, .process-num, .spec-value, .zone-value,
+.puff-callout h4, .compare-col h4, .footer-col h4, .ba-title, .serve-index {
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.display, .hero-title, h3, .footer-display, .ba-title { text-transform: uppercase; }
+.display { line-height: 0.95; font-size: clamp(2.4rem, 5.2vw, 4.6rem); }
+.display-sm { font-size: clamp(2rem, 3.8vw, 3.3rem); line-height: 0.97; }
+.hero-title { line-height: 0.93; font-size: clamp(2.8rem, 5.2vw, 5.6rem); }
+h3 { line-height: 1.02; }
+.display em, .hero-title em, h3 em { font-style: normal; color: var(--orange); }
+
+/* Eyebrows: Inter Bold orange caps, light tracking (brochure section labels) */
+.eyebrow { font-family: var(--body); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; }
+
+/* Interface + reading text back to Inter (Anton is headline-only) */
+.btn, .text-link, .nav-link, .menu-link, .marquee-track span, .dark-cta-fact,
+.prose-lead, .prose-sign, .mini-steps strong, .quote blockquote,
+.benefit-grid li, .feature-highlight, .rvalue-card .big-quote,
+.contact-card .value, .footer-tagline, .tile-mark, .ba-tag, .season-card {
+  font-family: var(--body);
+}
+.btn { font-weight: 700; letter-spacing: 0.04em; font-size: 0.85rem; }
+.text-link, .nav-link { font-weight: 700; letter-spacing: 0.05em; font-size: 0.82rem; }
+.prose-lead { font-weight: 500; letter-spacing: -0.005em; }
+.quote blockquote { font-weight: 400; }
+.benefit-grid li { font-weight: 600; font-size: 1.05rem; }
+.contact-card .value { font-family: var(--display); font-weight: 400; letter-spacing: 0.01em; }
+.season-card h3 { font-family: var(--display); }
+
+/* Brochure details: orange square bullets, orange rule under the nav */
+.check-list li::before {
+  content: ''; width: 0.62em; height: 0.62em; top: 0.48em;
+  background: var(--orange); border-radius: 0;
+}
+.navbar { box-shadow: inset 0 -3px 0 var(--orange); }
+/* Small superscript marks in Anton headlines (brochure style) */
+sup.tm { font-family: var(--body); font-weight: 600; font-size: 0.28em; vertical-align: super; line-height: 0; letter-spacing: 0; margin-left: 0.04em; position: relative; top: -0.35em; }
+h3 sup.tm, h4 sup.tm { font-size: 0.45em; top: -0.15em; }
