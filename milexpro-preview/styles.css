@@ -1739,3 +1739,56 @@ h3 { line-height: 1.02; }
 /* Small superscript marks in Anton headlines (brochure style) */
 sup.tm { font-family: var(--body); font-weight: 600; font-size: 0.28em; vertical-align: super; line-height: 0; letter-spacing: 0; margin-left: 0.04em; position: relative; top: -0.35em; }
 h3 sup.tm, h4 sup.tm { font-size: 0.45em; top: -0.15em; }
+
+/* ── 12/8/26 call updates ── */
+/* Proof grid: centered puff with magnified air-pocket view */
+.tile-feature { justify-content: flex-start; }
+.tile-puff-zoom {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto 1.6rem;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.6s var(--ease);
+}
+.tile-feature:hover .tile-puff-zoom { transform: scale(1.02); }
+
+/* "What is MILEX(TM)?" keep the question mark tucked against the mark */
+sup.tm.tm-q { font-size: 0.36em; top: -0.5em; margin-left: 0.03em; margin-right: 0.03em; }
+
+/* Submit Your Plans panel (interim until GHL form is live) */
+.plans-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  border: 0;
+  border-top: 4px solid var(--orange);
+  border-radius: 4px;
+  padding: clamp(1.8rem, 4vw, 2.8rem);
+  width: min(520px, calc(100vw - 2rem));
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.plans-dialog::backdrop { background: rgba(17, 17, 17, 0.72); }
+.plans-dialog h2 { margin: 0.3rem 0 0.9rem; }
+.plans-dialog p { color: var(--muted); margin-bottom: 1.4rem; }
+.plans-dialog .plans-note { font-size: 0.85rem; margin: 1.2rem 0 0; }
+.plans-close {
+  position: absolute; top: 0.6rem; right: 0.8rem;
+  background: none; border: 0; font-size: 2rem; line-height: 1;
+  cursor: pointer; color: var(--ink); padding: 0.2rem 0.4rem;
+}
+.plans-close:hover, .plans-close:focus-visible { color: var(--orange); }
+
+/* Large and ultrawide monitors (e.g. 2560 / 3440 wide): scale the whole
+   layout up proportionally instead of leaving a narrow column in the middle. */
+@media (min-width: 1800px) {
+  html { font-size: clamp(16px, 0.95vw, 26px); }
+  .container, .scrolly { width: min(77.5rem, calc(100% - 6rem)); }
+  .nav-inner, .hero-grid, .hero-baseline { width: min(85rem, calc(100% - 6rem)); }
+  .tile-puff-zoom { max-width: 38rem; }
+}

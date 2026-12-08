@@ -215,12 +215,34 @@
     }
   }
 
-  // ───── CTA PLACEHOLDERS ─────
-  // All [data-cta] links point to "#" for now (rewritten to formUrl later).
+  // ───── SUBMIT YOUR PLANS (interim) ─────
+  // [data-cta] links still point to "#" until the GHL plans form is built.
+  // Until then they open a small panel with a working call option.
+  let plansDialog = null;
+  function getPlansDialog() {
+    if (plansDialog) return plansDialog;
+    plansDialog = document.createElement('dialog');
+    plansDialog.className = 'plans-dialog';
+    plansDialog.setAttribute('aria-labelledby', 'plans-dialog-title');
+    plansDialog.innerHTML =
+      '<button class="plans-close" type="button" aria-label="Close">&times;</button>' +
+      '<p class="eyebrow">Get started</p>' +
+      '<h2 id="plans-dialog-title" class="display display-sm">Submit your <em>plans.</em></h2>' +
+      '<p>Call our estimating team and we will tell you exactly where to send your blueprints. We scope the full envelope and get you a customized spec.</p>' +
+      '<a class="btn btn-orange btn-lg" href="tel:+18775564539">Call (877) 55-MILEX<span class="btn-arrow" aria-hidden="true">&rarr;</span></a>' +
+      '<p class="plans-note">Serving builders and contractors throughout Texas and Oklahoma.</p>';
+    document.body.appendChild(plansDialog);
+    plansDialog.querySelector('.plans-close').addEventListener('click', () => plansDialog.close());
+    plansDialog.addEventListener('click', (e) => { if (e.target === plansDialog) plansDialog.close(); });
+    return plansDialog;
+  }
   document.addEventListener('click', (e) => {
     const cta = e.target.closest('[data-cta]');
     if (cta && cta.getAttribute('href') === '#') {
       e.preventDefault();
+      const d = getPlansDialog();
+      if (typeof d.showModal === 'function') d.showModal();
+      else window.location.href = 'tel:+18775564539';
     }
   });
 
