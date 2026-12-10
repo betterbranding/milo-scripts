@@ -1712,3 +1712,23 @@ h3 { font-family: var(--display); letter-spacing: -0.01em; }
 .loc-card.is-soon .loc-idx { color: var(--orange); }
 .loc-pin.is-soon .loc-pin-dot { border-style: dashed; border-color: var(--orange); opacity: 0.92; }
 .loc-pin.is-soon .loc-pin-ring { border-color: rgba(255,130,0,0.55); }
+
+/* Large and ultrawide monitors (e.g. 2560 / 3440 wide): scale the whole
+   layout up proportionally instead of leaving a narrow column in the middle. */
+@media (min-width: 1800px) {
+  html { font-size: clamp(16px, 0.95vw, 26px); }
+  .container, .scrolly { width: min(77.5rem, calc(100% - 6rem)); }
+  .nav-inner, .hero-grid, .hero-baseline { width: min(85rem, calc(100% - 6rem)); }
+  .nav-logo img { height: 2.75rem; }
+  .scrolly-media { height: min(78vh, 45rem); }
+  .tile-feature { min-height: 23.75rem; }
+  .tile-puff { max-width: 21.25rem; }
+  .warranty-media img { width: min(100%, 28.75rem); }
+  .award-row img { height: 4.625rem; }
+  .footer-mascot { width: 6.875rem; }
+  .puff-lab .puff-stage { max-width: 58.75rem; min-height: 35rem; }
+  .puff-glow { width: 35rem; height: 35rem; }
+  .puff-spin { width: min(52%, 26.875rem); }
+  .puff-callout { width: 14.375rem; }
+  .loc-list { max-height: 40rem; }
+}
