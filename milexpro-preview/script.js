@@ -7,10 +7,13 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PAGES = ['home', 'milex', 'science', 'compliance', 'partner'];
+  const PAGES = ['home', 'milex', 'science', 'envelope', 'compliance', 'partner'];
+  // Multi-page (GHL) build sets <html data-static-page="...">; nav links are real URLs there.
+  const STATIC_PAGE = document.documentElement.getAttribute('data-static-page');
 
   // ───── SPA NAVIGATION (hash-based) ─────
   function currentPageFromHash() {
+    if (STATIC_PAGE) return STATIC_PAGE;
     const hash = window.location.hash.replace(/^#\/?/, '');
     return PAGES.includes(hash) ? hash : 'home';
   }
@@ -32,7 +35,7 @@
     }, 60);
   }
 
-  window.addEventListener('hashchange', () => showPage(currentPageFromHash()));
+  if (!STATIC_PAGE) window.addEventListener('hashchange', () => showPage(currentPageFromHash()));
 
   function restartHeroAnimation(page) {
     if (!page || prefersReducedMotion) return;
@@ -246,11 +249,35 @@
     }
   });
 
+  // ───── ENVELOPE HOTSPOTS ─────
+  function setZone(z) {
+    document.querySelectorAll('.env-dot, .env-zone').forEach((el) => {
+      el.classList.toggle('active', el.dataset.zone === z);
+    });
+  }
+  document.querySelectorAll('.env-dot').forEach((dot) => {
+    const z = dot.dataset.zone;
+    dot.addEventListener('mouseenter', () => setZone(z));
+    dot.addEventListener('focus', () => setZone(z));
+    dot.addEventListener('click', () => {
+      setZone(z);
+      const card = document.querySelector('.env-zone[data-zone="' + z + '"]');
+      if (card && window.matchMedia('(max-width: 960px)').matches) card.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+  document.querySelectorAll('.env-zone').forEach((card) => {
+    card.addEventListener('mouseenter', () => setZone(card.dataset.zone));
+  });
+  setZone('1');
+
   // ───── INIT ─────
-  document.addEventListener('DOMContentLoaded', () => {
+  // Runs immediately if the DOM is already parsed (GHL loader swap), else on DOMContentLoaded.
+  function init() {
     updateNavbar();
     showPage(currentPageFromHash(), false);
-  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 
 /* ============ BEFORE / AFTER CAROUSEL ============ */
