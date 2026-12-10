@@ -37,7 +37,7 @@
     img { max-width: 100%; display: block; }
     ::selection { background: var(--orange); color: var(--ink); }
 
-    .mf { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; background: linear-gradient(160deg, #071A0B 0%, var(--forest-2) 48%, #071A0B 100%); padding: 0 0 clamp(2rem, 5vw, 4rem); }
+    .mf { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; overflow: clip; background: linear-gradient(160deg, #071A0B 0%, var(--forest-2) 48%, #071A0B 100%); padding: 0 0 clamp(2rem, 5vw, 4rem); }
     .mf::before { content: ""; position: absolute; right: -8vw; top: 4%; width: 46vw; height: 46vw; background: radial-gradient(circle, rgba(255,130,0,.17), transparent 65%); pointer-events: none; }
     .mf::after { content: ""; position: absolute; left: -14vw; bottom: -10vw; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(40,141,17,.28), transparent 65%); pointer-events: none; }
     .mf-wrap { position: relative; z-index: 1; width: min(77.5rem, calc(100% - 2.5rem)); margin-inline: auto; }
