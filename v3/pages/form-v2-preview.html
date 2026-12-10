@@ -532,7 +532,7 @@
     var card = document.getElementById('mfCard');
     if (card) {
       var r = card.getBoundingClientRect();
-      if (r.top < 0 || r.top > window.innerHeight * 0.55) {
+      if (last !== '1' && (r.top < 0 || r.top > 24)) {
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: window.pageYOffset + r.top - 14, behavior: reduce ? 'auto' : 'smooth' });
       }
@@ -543,6 +543,18 @@
       if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 60);
     }
   };
+  /* Double-tap guard: a single-select answer auto-advances after 350ms; ignore further taps until the next step shows */
+  var lockUntil = 0;
+  document.addEventListener('click', function (e) {
+    var card = e.target && e.target.closest ? e.target.closest('.option-card') : null;
+    if (!card) return;
+    var group = card.closest('.option-cards');
+    if (!group || group.classList.contains('multi-select')) return;
+    if (Date.now() < lockUntil || !card.closest('.step.active')) { e.stopPropagation(); e.preventDefault(); return; }
+    lockUntil = Date.now() + 600;
+  }, true);
+  var _step = window.__mfStep;
+  window.__mfStep = function (n, d) { lockUntil = 0; return _step(n, d); };
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var step = document.querySelector('.step.active');
