@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<!-- MILO V3 | form | built for GHL fast-loader v5 | do not edit here, edit form.html + rebuild -->
-<!-- MILO V3 | form | built for GHL fast-loader v5 | do not edit here, edit form.html + rebuild -->
+<!-- MILO V3 | form v2 (MILEXPRO-style layout, MILO branding) | payload + routing logic identical to form.html -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -10,994 +9,567 @@
   <link rel="icon" type="image/png" href="https://betterbranding.github.io/milo-scripts/v3-preview/assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <style>
-    /* ═══════════════════════════════════════════════════════
-       MILO INSULATION V3 "Editorial Material" lead form
-       Paper canvas · type-led · controlled motion
-       ═══════════════════════════════════════════════════════ */
     :root {
-      --paper: #FAFAF7;
-      --ink: #141414;
+      --forest: #0A2410;
+      --forest-2: #0F3416;
+      --panel: #0C1D10;
+      --tile: #14301A;
       --green: #288D11;
-      --green-deep: #1E6E0C;
+      --green-lite: #5FCB45;
       --navy: #074387;
       --orange: #FF8200;
       --orange-hot: #E67400;
       --sky: #50ACE1;
-      --line: rgba(20, 20, 20, 0.14);
-      --line-soft: rgba(20, 20, 20, 0.08);
-      --muted: rgba(20, 20, 20, 0.64);
-      --faint: rgba(20, 20, 20, 0.42);
+      --ink: #0B140D;
+      --w72: rgba(255,255,255,.72);
+      --w55: rgba(255,255,255,.55);
+      --w14: rgba(255,255,255,.14);
       --display: "League Spartan", "Helvetica Neue", sans-serif;
       --body: "Nunito Sans", "Segoe UI", sans-serif;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --r: 1rem;
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--body);
-      font-size: 1.0313rem;
-      line-height: 1.6;
-      color: var(--ink);
-      background: var(--paper);
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* grain atmosphere, straight from the V3 site */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: var(--grain);
-      background-size: 160px;
-      opacity: 0.035;
-      pointer-events: none;
-      z-index: 50;
-      mix-blend-mode: overlay;
-    }
-
-    ::selection { background: var(--green); color: #fff; }
+    html { background: var(--forest); -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--body); font-size: 1rem; line-height: 1.55; color: #fff; background: var(--forest); -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; }
     img { max-width: 100%; display: block; }
+    ::selection { background: var(--orange); color: var(--ink); }
 
-    /* ── Top progress bar (fixed, hairline) ─────────────── */
-    .progress-rail {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: rgba(20, 20, 20, 0.07);
-      z-index: 100;
-      transition: opacity 0.4s var(--ease);
-    }
-    .progress-rail .fill {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--green-deep), var(--green));
-      transition: width 0.6s var(--ease);
-    }
-    .progress-rail.done .fill { background: var(--green); }
+    .mf { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; overflow: clip; background: linear-gradient(160deg, #071A0B 0%, var(--forest-2) 48%, #071A0B 100%); padding: 0 0 clamp(2rem, 5vw, 4rem); }
+    .mf::before { content: ""; position: absolute; right: -8vw; top: 4%; width: 46vw; height: 46vw; background: radial-gradient(circle, rgba(255,130,0,.17), transparent 65%); pointer-events: none; }
+    .mf::after { content: ""; position: absolute; left: -14vw; bottom: -10vw; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(40,141,17,.28), transparent 65%); pointer-events: none; }
+    .mf-wrap { position: relative; z-index: 1; width: min(77.5rem, calc(100% - 2.5rem)); margin-inline: auto; }
 
-    /* ── Top banner ─────────────────────────────────────── */
-    .form-banner {
-      display: block;
-      width: 100%;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    .form-banner img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 5 / 1;
-      object-fit: cover;
-    }
-    /* ── Header ─────────────────────────────────────────── */
-    .form-header {
-      width: min(680px, calc(100% - 3rem));
-      margin-inline: auto;
-      text-align: center;
-      padding: clamp(1.25rem, 3vw, 2rem) 0 0;
-    }
-    .form-header .logo-link { display: inline-block; }
-    .form-header img.logo { height: 46px; width: auto; margin-inline: auto; }
-    .offer-line {
-      font-family: var(--display);
-      font-weight: 500;
-      font-size: clamp(1.05rem, 2.6vw, 1.3rem);
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-      max-width: 30em;
-      margin: 1.1rem auto 0;
-    }
-    .offer-line strong {
-      font-weight: 600;
-      color: var(--orange);
-      letter-spacing: 0.02em;
-    }
-    .offer-line .value {
-      font-size: 0.78em;
-      color: var(--muted);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .header-rule {
-      width: min(680px, calc(100% - 3rem));
-      margin: 1.4rem auto 0;
-      border: 0;
-      border-top: 1px solid var(--line);
-    }
+    /* top bar */
+    .mf-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; margin-bottom: clamp(1.2rem, 4vw, 3rem); }
+    .mf-top .logo { height: 2.6rem; width: auto; filter: brightness(0) invert(1); }
+    .mf-top a.tel { color: #fff; font-weight: 800; text-decoration: none; font-size: .95rem; display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border: 1px solid var(--w14); border-radius: 99rem; background: rgba(255,255,255,.05); white-space: nowrap; transition: border-color .2s, color .2s; }
+    .mf-top a.tel:hover { border-color: var(--orange); color: var(--orange); }
+    .mf-top a.tel svg { width: 1rem; height: 1rem; stroke: var(--orange); }
 
-    /* ── Wizard column ──────────────────────────────────── */
-    .wizard {
-      width: min(560px, calc(100% - 2.6rem));
-      margin-inline: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: clamp(1.2rem, 3.5vw, 2.2rem) 0 2rem;
-    }
+    /* banner */
+    .mf-banner { border-radius: var(--r); overflow: hidden; border: 1px solid var(--w14); box-shadow: 0 30px 70px rgba(0,0,0,.4); margin-bottom: clamp(1.6rem, 4vw, 3rem); }
+    .mf-banner img { width: 100%; height: auto; aspect-ratio: 5 / 1; object-fit: cover; }
 
-    /* step meta row: count + percent over a hairline */
-    .step-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid var(--line-soft);
-      margin-bottom: clamp(1.6rem, 4vw, 2.4rem);
-    }
-    .step-meta .count {
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: 0.82rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }
-    .step-meta .count b { font-weight: 600; color: var(--green); }
-    .step-meta .pct {
-      font-family: var(--body);
-      font-weight: 800;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--faint);
-      font-variant-numeric: tabular-nums;
-    }
+    /* grid */
+    .mf-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+    .mf-rail { position: sticky; top: 1.5rem; }
+    .mf-eyebrow { font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+    .mf-title { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: .98; letter-spacing: -.025em; margin: .7rem 0 1rem; }
+    .mf-title em { font-style: normal; color: var(--orange); }
+    .mf-lede { color: var(--w72); max-width: 28rem; margin-bottom: 1.2rem; }
+    .mf-chip { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem .95rem; border-radius: 99rem; background: rgba(255,130,0,.14); border: 1px solid rgba(255,130,0,.5); color: #fff; font-weight: 800; font-size: .86rem; margin-bottom: 1.6rem; }
+    .mf-chip b { color: var(--orange); }
+    .mf-steps { list-style: none; margin: 0 0 1.6rem; border-top: 1px solid var(--w14); }
+    .mf-steps li { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: .7rem; padding: .56rem 0; border-bottom: 1px solid var(--w14); color: rgba(255,255,255,.42); font-weight: 700; font-size: .9rem; transition: color .25s; }
+    .mf-steps .n { font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: rgba(255,255,255,.3); width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; padding-top: .12em; transition: background .25s, color .25s; }
+    .mf-steps .v { font-weight: 600; font-size: .78rem; color: var(--w55); max-width: 10.5rem; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mf-steps li.cur { color: #fff; }
+    .mf-steps li.cur .n { color: var(--ink); background: var(--orange); }
+    .mf-steps li.done { color: rgba(255,255,255,.82); }
+    .mf-steps li.done .n { color: #fff; background: var(--green); }
+    .mf-call { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; padding: .95rem 1.1rem; background: rgba(255,255,255,.05); border-left: 4px solid var(--orange); border-radius: 0 .6rem .6rem 0; font-size: .92rem; color: var(--w72); }
+    .mf-call a { color: #fff; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .mf-call a:hover { color: var(--orange); }
 
-    /* ── Steps ──────────────────────────────────────────── */
-    .step { display: none; }
-    .step.active { display: block; animation: stepIn 0.45s var(--ease); }
-    @keyframes stepIn {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: none; }
-    }
+    /* card */
+    .mf-card { background: var(--panel); border: 1px solid rgba(255,255,255,.1); border-radius: var(--r); overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.45); min-height: 33rem; display: flex; flex-direction: column; }
+    .mf-bar { height: 7px; background: rgba(255,255,255,.08); }
+    .mf-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--orange)); transition: width .5s var(--ease); }
+    .mf-meta { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem clamp(1.3rem, 3.5vw, 2.8rem) 0; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--w55); }
+    .mf-meta b { color: var(--orange); }
+    .mf-body { position: relative; flex: 1; display: flex; flex-direction: column; padding: clamp(1.3rem, 3.5vw, 2.8rem); }
+    .step { display: none; flex: 1; flex-direction: column; }
+    .step.active { display: flex; animation: mfIn .45s var(--ease) both; }
+    .mf-body.back .step.active { animation-name: mfInBack; }
+    @keyframes mfIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    @keyframes mfInBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+    .mf-cat { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: .6rem; }
+    .mf-cat.green { color: var(--green-lite); }
+    .mf-q { font-family: var(--display); font-weight: 800; font-size: clamp(1.85rem, 3.3vw, 2.9rem); line-height: 1.02; letter-spacing: -.015em; margin-bottom: .7rem; text-wrap: balance; }
+    .mf-q em { font-style: normal; color: var(--orange); }
+    .mf-help { color: rgba(255,255,255,.64); margin-bottom: 1.6rem; max-width: 36rem; }
 
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45em;
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--faint);
-      background: none;
-      border: 0;
-      padding: 0.4em 0;
-      cursor: pointer;
-      margin-bottom: 1.1rem;
-      transition: color 0.25s;
-    }
-    .back-link:hover { color: var(--ink); }
-    .back-link .chev {
-      display: inline-block;
-      transition: transform 0.3s var(--ease);
-    }
-    .back-link:hover .chev { transform: translateX(-3px); }
+    /* big option tiles */
+    .mf-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+    .mf-opts.two, .mf-opts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mf-opt { position: relative; text-align: left; background: var(--tile); color: #fff; border: 2px solid rgba(255,255,255,.12); border-radius: .9rem; padding: 1.25rem 1.2rem 1.15rem; min-height: 9.5rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; font: inherit; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; }
+    .mf-opts.four .mf-opt { min-height: 8rem; }
+    .mf-opt:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.3); }
+    .mf-opt:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .mf-opt svg.ic { width: 2.5rem; height: 2.5rem; stroke: var(--orange); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; flex: none; }
+    .mf-opt .t { display: block; font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.05; }
+    .mf-opt .d { display: block; font-size: .84rem; color: var(--w55); margin-top: .35rem; line-height: 1.35; }
+    .mf-opt .k { position: absolute; top: .8rem; right: .8rem; width: 1.6rem; height: 1.6rem; border: 1px solid rgba(255,255,255,.25); border-radius: .35rem; display: grid; place-items: center; font-size: .72rem; font-weight: 800; color: var(--w55); }
+    .mf-opt.selected { background: var(--green); border-color: #7BE061; box-shadow: 0 14px 34px rgba(40,141,17,.4); }
+    .mf-opt.selected svg.ic { stroke: #fff; }
+    .mf-opt.selected .d { color: rgba(255,255,255,.88); }
+    .mf-opt.selected .k { background: #fff; border-color: #fff; color: var(--green); font-size: 0; }
+    .mf-opt.selected .k::after { content: "\2713"; font-size: .85rem; }
 
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 0.6em;
-      font-family: var(--body);
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--green-deep);
-      margin-bottom: 0.9rem;
-    }
-    /* the puff dot motif */
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      background: var(--green);
-      box-shadow: 0 0 0 3px rgba(40, 141, 17, 0.14);
-      flex: 0 0 auto;
-      animation: puffPulse 3s ease-in-out infinite;
-    }
-    @keyframes puffPulse {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(40, 141, 17, 0.14); }
-      50% { box-shadow: 0 0 0 6px rgba(40, 141, 17, 0.07); }
-    }
-    .eyebrow-orange { color: var(--orange-hot); }
-    .eyebrow-orange::before { background: var(--orange); box-shadow: 0 0 0 3px rgba(255, 130, 0, 0.16); }
-
-    .q-title {
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: clamp(1.7rem, 5.4vw, 2.3rem);
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.7rem;
-      text-wrap: balance;
-    }
-    .q-sub {
-      font-size: 0.98rem;
-      color: var(--muted);
-      max-width: 34em;
-      margin-bottom: 1.7rem;
-    }
-
-    /* ── Option cards ───────────────────────────────────── */
-    .option-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      margin-bottom: 1.6rem;
-    }
-    .option-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: 2.6rem minmax(0, 1fr) 1.6rem;
-      align-items: center;
-      gap: 0.9rem;
-      width: 100%;
-      text-align: left;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 1.05rem 1.1rem;
-      font-family: var(--body);
-      cursor: pointer;
-      transition: border-color 0.25s var(--ease), background 0.25s var(--ease),
-                  transform 0.25s var(--ease), box-shadow 0.3s var(--ease);
-      -webkit-tap-highlight-color: transparent;
-    }
-    .option-card:hover {
-      border-color: rgba(20, 20, 20, 0.34);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px -22px rgba(20, 20, 20, 0.4);
-    }
-    .option-card:active { transform: translateY(0) scale(0.99); }
-    .option-card.selected {
-      border-color: var(--green);
-      background: rgba(40, 141, 17, 0.055);
-      box-shadow: 0 0 0 1px var(--green), 0 12px 26px -20px rgba(40, 141, 17, 0.5);
-    }
-    .oc-index {
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: 1.35rem;
-      line-height: 1;
-      color: transparent;
-      -webkit-text-stroke: 1.1px rgba(20, 20, 20, 0.32);
-      text-align: center;
-      transition: color 0.25s, -webkit-text-stroke-color 0.25s;
-      padding-top: 0.1em;
-    }
-    .option-card.selected .oc-index {
-      color: var(--green);
-      -webkit-text-stroke-color: var(--green);
-    }
-    .oc-text { display: block; min-width: 0; }
-    .oc-text strong {
-      display: block;
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: 1.08rem;
-      letter-spacing: -0.005em;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-    .oc-text em {
-      display: block;
-      font-style: normal;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-      line-height: 1.4;
-    }
-    .oc-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 1.5px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.3s var(--ease);
-      transform: scale(0.9);
-    }
-    .oc-check svg { width: 11px; height: 11px; opacity: 0; transition: opacity 0.2s; }
-    .option-card.selected .oc-check {
-      background: var(--green);
-      border-color: var(--green);
-      transform: scale(1);
-      animation: checkPop 0.3s var(--ease);
-    }
-    .option-card.selected .oc-check svg { opacity: 1; }
-    @keyframes checkPop {
-      0% { transform: scale(0.7); }
-      60% { transform: scale(1.12); }
-      100% { transform: scale(1); }
-    }
-
-    /* ── Inputs ─────────────────────────────────────────── */
-    .form-grid { display: grid; gap: 0.95rem; margin-bottom: 1.6rem; }
-    .form-grid.two-col { grid-template-columns: 1fr 1fr; margin-bottom: 0.95rem; }
-    .form-group { display: flex; flex-direction: column; }
-    .form-group label {
-      font-family: var(--body);
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--faint);
-      margin-bottom: 0.45rem;
-    }
-    .form-group input {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 0.95rem 1rem;
-      font-size: 1rem;
-      font-family: var(--body);
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
-      width: 100%;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .form-group input::placeholder { color: rgba(20, 20, 20, 0.32); }
-    .form-group input:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(40, 141, 17, 0.12);
-    }
-    .form-group input.input-error {
-      border-color: #C62828;
-      box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
-    }
-    .zip-input {
-      text-align: center;
-      font-family: var(--display) !important;
-      font-weight: 600;
-      font-size: 1.5rem !important;
-      letter-spacing: 0.22em;
-      padding: 1.05rem 1rem 0.9rem !important;
-    }
-
-    /* ── Buttons ────────────────────────────────────────── */
-    .btn-row {
-      display: flex;
-      gap: 0.7rem;
-      align-items: stretch;
-    }
-    .btn-primary {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.7em;
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--ink);
-      background: var(--orange);
-      border: 0;
-      border-radius: 4px;
-      padding: 1.05em 1.7em 0.9em;
-      cursor: pointer;
-      transition: background 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease), opacity 0.3s;
-    }
-    .btn-primary:hover {
-      background: var(--orange-hot);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px -10px rgba(255, 130, 0, 0.55);
-    }
-    .btn-primary:active { transform: translateY(0); }
-    .btn-primary:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
-    .btn-primary .btn-arrow { display: inline-block; transition: transform 0.3s var(--ease); }
-    .btn-primary:hover:not(:disabled) .btn-arrow { transform: translateX(5px); }
-
-    .spinner {
-      width: 18px; height: 18px;
-      border: 2.5px solid rgba(20, 20, 20, 0.25);
-      border-top-color: var(--ink);
-      border-radius: 50%;
-      animation: spin 0.6s linear infinite;
-      display: none;
-    }
-    .btn-primary.loading .spinner { display: inline-block; }
-    .btn-primary.loading .btn-text { display: none; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .trust-line {
-      text-align: center;
-      margin-top: 1rem;
-      font-size: 0.8rem;
-      color: var(--faint);
-    }
-
-    /* ── Value badge (contact step) ─────────────────────── */
-    .value-badge {
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--orange);
-      border-radius: 4px;
-      background: #fff;
-      padding: 0.85rem 1.05rem;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--muted);
-      margin-bottom: 1.4rem;
-    }
-    .value-badge b { color: var(--ink); font-weight: 800; }
-
-    /* ── ZIP result / notice panels ─────────────────────── */
-    .zip-warning {
-      display: none;
-      border: 1px solid rgba(255, 130, 0, 0.4);
-      border-left: 3px solid var(--orange);
-      border-radius: 4px;
-      background: rgba(255, 130, 0, 0.06);
-      padding: 0.85rem 1.05rem;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--muted);
-      margin: -0.5rem 0 1.4rem;
-    }
+    /* inputs */
+    .form-grid { display: grid; gap: 0 1rem; }
+    .form-grid.two-col { grid-template-columns: 1fr 1fr; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: .42rem; }
+    .mf input[type=text], .mf input[type=email], .mf input[type=tel] { width: 100%; background: #07140A; color: #fff; border: 2px solid var(--w14); border-radius: .7rem; padding: .95rem 1rem; font: inherit; font-size: 1.05rem; color-scheme: dark; transition: border-color .2s, box-shadow .2s; }
+    .mf input::placeholder { color: rgba(255,255,255,.3); }
+    .mf input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(255,130,0,.18); }
+    .mf input.input-error { border-color: #FF5A5A; box-shadow: 0 0 0 4px rgba(255,90,90,.15); }
+    .mf input.zip-input { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: .18em; text-align: center; max-width: 18rem; padding: .8rem 1rem .6rem; }
+    .value-badge { padding: .85rem 1.1rem; border-left: 4px solid var(--orange); border-radius: 0 .6rem .6rem 0; background: rgba(255,130,0,.1); font-size: .92rem; color: rgba(255,255,255,.86); margin-bottom: 1.4rem; }
+    .value-badge b { color: var(--orange); }
+    .zip-warning { display: none; padding: .85rem 1.1rem; border-left: 4px solid var(--orange); border-radius: 0 .6rem .6rem 0; background: rgba(255,130,0,.1); font-size: .9rem; color: rgba(255,255,255,.86); margin-bottom: 1rem; }
     .zip-warning.show { display: block; }
+    .trust-line { font-size: .84rem; color: var(--w55); margin-top: 1rem; }
 
-    .phone-cta {
-      text-align: center;
-      margin: 1.6rem 0;
-    }
-    .phone-cta a { flex: none; width: 100%; }
+    /* nav row + buttons */
+    .mf-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.4rem; }
+    .mf-navline { border-top: 1px solid rgba(255,255,255,.1); margin-top: 1.8rem; }
+    .mf-back { background: none; border: 0; color: rgba(255,255,255,.65); font: inherit; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; cursor: pointer; padding: .7rem 0; }
+    .mf-back:hover { color: var(--orange); }
+    .mf-hint { font-size: .76rem; color: rgba(255,255,255,.42); margin-left: auto; }
+    .mf-hint kbd { font: inherit; font-weight: 800; border: 1px solid rgba(255,255,255,.25); border-radius: .3rem; padding: .05rem .38rem; color: rgba(255,255,255,.62); }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; background: var(--orange); color: var(--ink); border: 0; border-radius: 99rem; font: inherit; font-weight: 800; font-size: 1.05rem; padding: 1.05rem 1.9rem; cursor: pointer; text-decoration: none; box-shadow: 0 12px 28px rgba(255,130,0,.32); transition: background .2s, transform .2s, box-shadow .2s, opacity .2s; }
+    .btn-primary:hover { background: #FF9A2E; transform: translateY(-2px); }
+    .btn-primary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .btn-primary[disabled] { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-primary .btn-arrow { display: inline-block; transition: transform .2s; }
+    .btn-primary:hover .btn-arrow { transform: translateX(4px); }
+    .btn-primary .spinner { display: none; width: 1.1rem; height: 1.1rem; border: 3px solid rgba(11,20,13,.25); border-top-color: var(--ink); border-radius: 50%; animation: mfSpin .8s linear infinite; }
+    .btn-primary.loading .spinner { display: inline-block; }
+    .btn-primary.loading { cursor: wait; opacity: .8; }
+    @keyframes mfSpin { to { transform: rotate(360deg); } }
 
-    /* ── Terminal screens (renter / thank you) ──────────── */
-    .terminal { text-align: center; padding-top: 0.6rem; }
-    .terminal .mark {
-      width: 74px; height: 74px;
-      margin: 0 auto 1.4rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--green);
-      box-shadow: 0 14px 34px -14px rgba(40, 141, 17, 0.6);
-      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    .terminal .mark.mark-navy { background: var(--navy); box-shadow: 0 14px 34px -14px rgba(7, 67, 135, 0.55); }
-    .terminal .mark svg { width: 32px; height: 32px; }
-    @keyframes popIn {
-      from { transform: scale(0); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .terminal h2 {
-      font-family: var(--display);
-      font-weight: 600;
-      font-size: clamp(1.6rem, 5vw, 2.1rem);
-      letter-spacing: -0.02em;
-      line-height: 1.08;
-      margin-bottom: 0.8rem;
-      text-wrap: balance;
-    }
-    .terminal > p {
-      font-size: 0.96rem;
-      color: var(--muted);
-      max-width: 30em;
-      margin: 0 auto 1.5rem;
-      line-height: 1.6;
-    }
-    .ty-list {
-      list-style: none;
-      text-align: left;
-      max-width: 26rem;
-      margin: 0 auto 1.6rem;
-      border-top: 1px solid var(--line);
-    }
-    .ty-list li {
-      position: relative;
-      padding: 0.75rem 0 0.65rem 1.9rem;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-    .ty-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 1.25em;
-      width: 1.05rem;
-      height: 2px;
-      background: var(--green);
-    }
-    .ty-phone { font-size: 0.92rem; color: var(--muted); }
-    .ty-phone a {
-      font-family: var(--display);
-      font-weight: 600;
-      color: var(--green-deep);
-      text-decoration: none;
-      border-bottom: 2px solid rgba(40, 141, 17, 0.35);
-      padding-bottom: 0.1em;
-      transition: border-color 0.25s;
-    }
-    .ty-phone a:hover { border-color: var(--green); }
-    .submit-note {
-      display: none;
-      margin: 0 auto 1.4rem;
-      max-width: 28rem;
-      border: 1px solid rgba(255, 130, 0, 0.4);
-      border-left: 3px solid var(--orange);
-      border-radius: 4px;
-      background: rgba(255, 130, 0, 0.06);
-      padding: 0.85rem 1.05rem;
-      font-size: 0.88rem;
-      text-align: left;
-      color: var(--muted);
-    }
+    /* terminal screens */
+    .mf-tick { width: 4.4rem; height: 4.4rem; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin-bottom: 1.4rem; box-shadow: 0 0 0 10px rgba(40,141,17,.2); animation: mfPop .6s var(--ease) both; }
+    .mf-tick.navy { background: var(--navy); box-shadow: 0 0 0 10px rgba(80,172,225,.18); }
+    .mf-tick svg { width: 2.3rem; height: 2.3rem; stroke: #fff; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes mfPop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+    .mf-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.1); border-radius: .8rem; overflow: hidden; margin: 1.4rem 0; }
+    .mf-sum div { background: var(--panel); padding: .8rem 1rem; min-width: 0; overflow-wrap: anywhere; }
+    .mf-sum span { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: .15rem; }
+    .ty-list { list-style: none; display: grid; gap: .5rem; margin: 0 0 1.2rem; }
+    .ty-list li { position: relative; padding-left: 1.7rem; color: rgba(255,255,255,.82); }
+    .ty-list li::before { content: "\2713"; position: absolute; left: 0; color: var(--green-lite); font-weight: 800; }
+    .ty-phone { color: var(--w72); }
+    .ty-phone a { color: #fff; font-weight: 800; text-decoration: none; }
+    .ty-phone a:hover { color: var(--orange); }
+    .submit-note { display: none; padding: .9rem 1.1rem; border-left: 4px solid #FF5A5A; border-radius: 0 .6rem .6rem 0; background: rgba(255,90,90,.12); margin-bottom: 1.2rem; }
     .submit-note.show { display: block; }
+    .share-confirm { display: none; color: var(--green-lite); font-weight: 800; margin-top: .8rem; }
+    .mf-testnote { display: none; margin-top: 1rem; padding: .7rem .9rem; border: 1px dashed rgba(255,255,255,.3); border-radius: .6rem; font-size: .82rem; color: var(--w55); }
+    .mf-testnote.show { display: block; }
 
-    .share-confirm {
-      display: none;
-      color: var(--green-deep);
-      font-weight: 800;
-      font-size: 0.9rem;
-      margin-top: 0.8rem;
-      animation: popIn 0.3s var(--ease);
-    }
-    .terminal .restart {
-      margin-top: 1.6rem;
-    }
+    .mf-foot { position: relative; z-index: 1; text-align: center; color: rgba(255,255,255,.42); font-size: .8rem; margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; gap: .35rem; justify-items: center; }
+    .mf-foot .lock { display: inline-flex; align-items: center; gap: .45rem; }
+    .mf-foot svg { width: .95rem; height: .95rem; stroke: var(--green-lite); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* ── Footer ─────────────────────────────────────────── */
-    .form-footer {
-      width: min(680px, calc(100% - 3rem));
-      margin-inline: auto;
-      text-align: center;
-      padding: 1.4rem 0 1.8rem;
-      border-top: 1px solid var(--line-soft);
+    @media (max-width: 980px) {
+      .mf-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+      .mf-rail { position: static; }
+      .mf-steps, .mf-call, .mf-lede { display: none; }
+      .mf-title { font-size: clamp(2rem, 7.4vw, 3rem); margin-bottom: .8rem; }
+      .mf-chip { margin-bottom: 0; }
+      .mf-card { min-height: 0; }
     }
-    .form-footer .lock-text {
-      font-size: 0.76rem;
-      color: var(--faint);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45em;
-    }
-    .form-footer .lock-text svg { width: 11px; height: 11px; opacity: 0.55; }
-    .form-footer .copyright {
-      font-family: var(--display);
-      font-weight: 500;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(20, 20, 20, 0.3);
-      margin-top: 0.5rem;
-    }
-
-    /* ── Entrance stagger ───────────────────────────────── */
-    .rise {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: rise 0.8s var(--ease) forwards;
-    }
-    .rise-1 { animation-delay: 0.05s; }
-    .rise-2 { animation-delay: 0.16s; }
-    .rise-3 { animation-delay: 0.28s; }
-    @keyframes rise { to { opacity: 1; transform: none; } }
-
-    /* ── Mobile ─────────────────────────────────────────── */
-    @media (max-width: 640px) {
-      body { font-size: 1rem; }
-      .form-header img.logo { height: 38px; }
-      .option-card { padding: 0.9rem 0.9rem; grid-template-columns: 2.1rem minmax(0, 1fr) 1.5rem; gap: 0.7rem; }
-      .oc-index { font-size: 1.15rem; }
+    @media (max-width: 620px) {
+      .mf-wrap { width: calc(100% - 1.75rem); }
+      .mf-top { padding: .85rem 0; }
+      .mf-top .logo { height: 2rem; }
+      .mf-top a.tel { font-size: .82rem; padding: .45rem .8rem; }
+      .mf-banner { margin-bottom: 1.2rem; border-radius: .7rem; }
+      .mf-opts, .mf-opts.two, .mf-opts.four { grid-template-columns: 1fr; gap: .7rem; }
+      .mf-opt, .mf-opts.four .mf-opt { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; padding: 1rem 2.9rem 1rem 1rem; }
+      .mf-opt svg.ic { width: 2.1rem; height: 2.1rem; }
+      .mf-opt .t { font-size: 1.25rem; }
+      .mf-opt .k { top: 50%; transform: translateY(-50%); font-size: 0; border-radius: 50%; }
       .form-grid.two-col { grid-template-columns: 1fr; }
-      .btn-row.sticky-cta {
-        position: sticky;
-        bottom: 0;
-        z-index: 40;
-        padding: 0.7rem 0 max(0.9rem, env(safe-area-inset-bottom));
-        background: linear-gradient(to top, var(--paper) 62%, rgba(250, 250, 247, 0));
-        margin-bottom: -0.5rem;
-      }
+      .mf-hint { display: none; }
+      .mf-sum { grid-template-columns: 1fr; }
+      .mf-nav .btn-primary { flex: 1; }
+      .mf input.zip-input { max-width: none; }
     }
-
+    @media (min-width: 1800px) {
+      html { font-size: clamp(16px, 0.95vw, 26px); }
+      .mf-card { min-height: 36rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .rise { animation: none; opacity: 1; transform: none; }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
+      .step.active, .mf-tick { animation: none; }
+      .mf-bar i, .mf-opt, .btn-primary { transition: none; }
     }
   </style>
 </head>
 <body>
-<script>window.MILO_LOCATION = "__MILO_LOCATION__";</script>
-<script>window.MILO_LOCATION = "__MILO_LOCATION__";</script>
+<script>window.MILO_LOCATION = "__MILO_LOCATION__"; if (/^__/.test(window.MILO_LOCATION)) window.MILO_LOCATION = "tulia"; window.__miloTest = /[?&]test=1/.test(location.search);</script>
 
-  <!-- Fixed hairline progress -->
-  <div class="progress-rail" id="progressRail" aria-hidden="true">
-    <span class="fill" id="progressFill"></span>
-  </div>
+<div class="mf">
+  <div class="mf-wrap">
 
-  <!-- Top banner -->
-  <div class="form-banner rise rise-1">
-    <img src="https://betterbranding.github.io/milo-scripts/v3-preview/assets/form-banner.jpg" alt="See where your home is losing money. Free thermal attic scan, $399 value." width="1000" height="200" fetchpriority="high">
-  </div>
+    <header class="mf-top">
+      <a href="https://miloinsulation.com/" aria-label="MILO INSULATION home"><img class="logo" src="https://betterbranding.github.io/milo-scripts/v3-preview/assets/logo.png" alt="MILO INSULATION" width="404" height="72"></a>
+      <a class="tel" href="tel:+18005746456"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(800) 574-MILO</a>
+    </header>
 
-  <!-- Header -->
-  <header class="form-header rise rise-1">
-    <a class="logo-link" href="https://miloinsulation.com/" aria-label="MILO INSULATION home">
-      <img class="logo" src="https://betterbranding.github.io/milo-scripts/v3-preview/assets/logo.png" alt="MILO INSULATION">
-    </a>
-    <p class="offer-line">See if your home qualifies for a <strong>FREE</strong> Home Efficiency Scan <span class="value">($399 value)</span></p>
-  </header>
-  <hr class="header-rule rise rise-2">
 
-  <!-- Wizard -->
-  <main class="wizard rise rise-3">
+    <div class="mf-grid">
+      <aside class="mf-rail">
+        <p class="mf-eyebrow">Texas &amp; Oklahoma homeowners</p>
+        <h1 class="mf-title">See if your home qualifies for a <em>FREE</em> Home Efficiency Scan.</h1>
+        <p class="mf-lede">A few quick taps. A local MILO INSULATION&trade; specialist will reach out to get your scan on the calendar. No obligation.</p>
+        <div class="mf-chip"><b>$399 value</b> Yours free</div>
+        <ol class="mf-steps" id="mfSteps">
+          <li><span class="n">1</span>Comfort<span class="v"></span></li>
+          <li><span class="n">2</span>Homeowner<span class="v"></span></li>
+          <li><span class="n">3</span>ZIP code<span class="v"></span></li>
+          <li><span class="n">4</span>Biggest concern<span class="v"></span></li>
+          <li><span class="n">5</span>Attic history<span class="v"></span></li>
+          <li><span class="n">6</span>Timeline<span class="v"></span></li>
+          <li><span class="n">7</span>Home size<span class="v"></span></li>
+          <li><span class="n">8</span>Address<span class="v"></span></li>
+          <li><span class="n">9</span>Contact<span class="v"></span></li>
+        </ol>
+        <div class="mf-call"><span>Prefer to talk it through?</span><a href="tel:+18005746456">(800) 574-MILO</a></div>
+      </aside>
 
-    <div class="step-meta" id="stepMeta">
-      <span class="count"><b id="stepNum">01</b>&nbsp;/&nbsp;<span id="stepTotal">10</span></span>
-      <span class="pct" id="stepPercent">0%</span>
+      <div class="mf-card" id="mfCard" aria-live="polite">
+        <div class="mf-bar" aria-hidden="true"><i id="mfBar"></i></div>
+        <div class="mf-meta" id="stepMeta"><span>Step <b id="mfNum">1</b> of 9</span><span id="mfLabel">Comfort</span></div>
+        <main class="mf-body" id="mfBody">
+
+          <!-- STEP 1 -->
+          <section class="step active" id="step1">
+            <p class="mf-cat">Quick question</p>
+            <h2 class="mf-q">Is your home <em>uncomfortable</em> in summer or winter?</h2>
+            <p class="mf-help">Hot spots, cold drafts, rooms that never feel right. Sound familiar?</p>
+            <div class="option-cards mf-opts two" data-field="uncomfortable">
+              <button type="button" class="option-card mf-opt" data-value="yes"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/><path d="M18 5h2M18 9h2"/></svg>
+                <span><span class="t">Yes</span><span class="d">Some rooms are always too hot or too cold</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="no"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 14.5l2 2 4-4"/></svg>
+                <span><span class="t">No</span><span class="d">My home stays comfortable year-round</span></span></button>
+            </div>
+            <div class="mf-nav"><span></span><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> <kbd>2</kbd></span></div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section class="step" id="step2">
+            <p class="mf-cat">Eligibility</p>
+            <h2 class="mf-q">Are you the <em>homeowner?</em></h2>
+            <p class="mf-help">Our free inspections are available to homeowners only.</p>
+            <div class="option-cards mf-opts two" data-field="isHomeowner">
+              <button type="button" class="option-card mf-opt" data-value="yes"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="1.6"/><path d="M12 15.6V18"/></svg>
+                <span><span class="t">Yes, I Own My Home</span><span class="d">Ready to see what's hiding in my attic</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="no"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg>
+                <span><span class="t">No, I'm Renting</span><span class="d">I'd like to share this with my landlord</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> <kbd>2</kbd></span></div>
+          </section>
+
+          <!-- STEP 2B: renter -->
+          <section class="step" id="step2b">
+            <div class="mf-tick navy"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg></div>
+            <p class="mf-cat">For renters</p>
+            <h2 class="mf-q">No worries, share this with <em>your landlord!</em></h2>
+            <p class="mf-help">Insulation upgrades can increase property value and reduce tenant complaints. Forward this page to your property owner so they can schedule a free inspection.</p>
+            <div><button type="button" class="btn-primary" id="btnShare" onclick="copyShareLink()"><span class="btn-text">Copy Link to Share</span></button></div>
+            <div class="share-confirm" id="shareConfirm">Link copied!</div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="backFromRenter()">&larr; Start Over</button></div>
+          </section>
+
+          <!-- STEP 3: ZIP -->
+          <section class="step" id="step3">
+            <p class="mf-cat">Your area</p>
+            <h2 class="mf-q">What's your <em>ZIP code?</em></h2>
+            <p class="mf-help">We'll check availability and match you with a local insulation team near you.</p>
+            <div class="form-grid"><div class="form-group">
+              <label for="earlyZip">ZIP code</label>
+              <input type="text" id="earlyZip" class="zip-input" placeholder="00000" inputmode="numeric" maxlength="5" autocomplete="postal-code">
+            </div></div>
+            <div class="trust-line">No obligation. Free inspection with zero pressure.</div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Press <kbd>Enter</kbd> to continue</span>
+              <button type="button" class="btn-primary" id="btn1" onclick="nextStep()"><span class="btn-text">Check Availability <span class="btn-arrow">&rarr;</span></span></button></div>
+          </section>
+
+          <!-- STEP 4: ZIP result -->
+          <section class="step" id="step4">
+            <div id="zipSuccess" style="display:none;">
+              <div class="mf-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <p class="mf-cat green">Great news</p>
+              <h2 class="mf-q" id="zipSuccessMsg">Great news! MILO INSULATION&trade; has openings this week in your area!</h2>
+              <p class="mf-help">Let's see if your home qualifies for a free inspection.</p>
+            </div>
+            <div id="zipNotFound" style="display:none;">
+              <p class="mf-cat">Not in your area yet</p>
+              <h2 class="mf-q">We're not currently servicing <em>your area</em></h2>
+              <p class="mf-help">But we're growing fast! Give us a call and we'll do our best to help or connect you with a location near you.</p>
+              <div><a href="tel:+18005746456" id="notInAreaPhone" class="btn-primary"><span class="btn-text">Call <span id="notInAreaPhoneText">(800) 574-MILO</span></span></a></div>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" id="zipBack" onclick="prevStep()">&larr; Back</button><span class="mf-hint" id="zipHint">Press <kbd>Enter</kbd> to continue</span>
+              <button type="button" class="btn-primary" id="zipGo" onclick="nextStep()"><span class="btn-text">Let's Go <span class="btn-arrow">&rarr;</span></span></button></div>
+          </section>
+
+          <!-- STEP 5: concern (multi) -->
+          <section class="step" id="step5">
+            <p class="mf-cat">Your priority</p>
+            <h2 class="mf-q">What's your <em>biggest concern</em> right now?</h2>
+            <p class="mf-help">Select all that apply.</p>
+            <div class="option-cards multi-select mf-opts four" data-field="topConcern">
+              <button type="button" class="option-card mf-opt" data-value="energy_bills"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></svg>
+                <span><span class="t">High Energy Bills</span><span class="d">My electric bill keeps going up</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="comfort"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/><path d="M18 5h2M18 9h2"/></svg>
+                <span><span class="t">Comfort Issues</span><span class="d">Rooms that are too hot or too cold</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="air_quality"><span class="k">3</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+                <span><span class="t">Indoor Air Quality</span><span class="d">Dust or stale air in the house</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="pests"><span class="k">4</span>
+                <svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="4" ry="6"/><path d="M12 8V5M10 3l2 2 2-2"/><path d="M8 11L4 9M8 14H3M8 17l-4 2M16 11l4-2M16 14h5M16 17l4 2"/></svg>
+                <span><span class="t">Pests &amp; Rodents</span><span class="d">Critters nesting in the attic</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Pick one or more, then <kbd>Enter</kbd></span>
+              <button type="button" class="btn-primary" id="btn6" onclick="nextStep()" disabled><span class="btn-text">Continue <span class="btn-arrow">&rarr;</span></span></button></div>
+          </section>
+
+          <!-- STEP 6: attic history -->
+          <section class="step" id="step6">
+            <p class="mf-cat">Attic history</p>
+            <h2 class="mf-q">Have you had your home <em>inspected</em> in the past 5 years?</h2>
+            <p class="mf-help">Most homeowners haven't, and that's exactly why we offer free inspections.</p>
+            <div class="option-cards mf-opts" data-field="atticInspected">
+              <button type="button" class="option-card mf-opt" data-value="yes"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M9 13l2 2 4-4"/></svg>
+                <span><span class="t">Yes</span><span class="d">I've had someone look at it recently</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="no"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+                <span><span class="t">No</span><span class="d">It's been a while, or never</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="unsure"><span class="k">3</span>
+                <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg>
+                <span><span class="t">Not Sure</span><span class="d">I honestly don't know</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
+          </section>
+
+          <!-- STEP 7: timeline -->
+          <section class="step" id="step7">
+            <p class="mf-cat">Timeline</p>
+            <h2 class="mf-q">How soon are you looking to <em>address this?</em></h2>
+            <p class="mf-help">No wrong answer. We're here when you're ready.</p>
+            <div class="option-cards mf-opts two" data-field="timeline">
+              <button type="button" class="option-card mf-opt" data-value="asap"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></svg>
+                <span><span class="t">As Soon as Possible</span><span class="d">I want to get this handled now</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="1to3months"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>
+                <span><span class="t">Within 1 to 3 Months</span><span class="d">Planning ahead</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> <kbd>2</kbd></span></div>
+          </section>
+
+          <!-- STEP 8: home size -->
+          <section class="step" id="step8">
+            <p class="mf-cat">Home size</p>
+            <h2 class="mf-q">Roughly what is the <em>square footage</em> of your home?</h2>
+            <p class="mf-help">Helps us give you the most accurate assessment.</p>
+            <div class="option-cards mf-opts four" data-field="homeSize">
+              <button type="button" class="option-card mf-opt" data-value="under1000"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M7 14l5-4 5 4"/><path d="M8.5 13v7h7v-7"/><path d="M3 21h18"/></svg>
+                <span><span class="t">Less than 1,000 sq ft</span><span class="d">Smaller home or apartment</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="1000to2000"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M5 12l7-6 7 6"/><path d="M7 11v9h10v-9"/><path d="M11 20v-4h2v4"/><path d="M3 21h18"/></svg>
+                <span><span class="t">1,000 to 2,000 sq ft</span><span class="d">Average family home</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="2000to3000"><span class="k">3</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/><path d="M7.5 12h2M14.5 12h2"/></svg>
+                <span><span class="t">2,000 to 3,000 sq ft</span><span class="d">Larger family home</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="over3000"><span class="k">4</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M2 12l6-5 4 3.3"/><path d="M4 11v9h16V10"/><path d="M10 10.5L16 5l6 5.5"/><path d="M14 20v-5h3v5"/><path d="M7 14h2M7 17h2"/></svg>
+                <span><span class="t">Over 3,000 sq ft</span><span class="d">Large home or estate</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> to <kbd>4</kbd></span></div>
+          </section>
+
+          <!-- STEP 9: address -->
+          <section class="step" id="step9">
+            <p class="mf-cat">Property location</p>
+            <h2 class="mf-q">What's your <em>address?</em></h2>
+            <p class="mf-help">We use this to route the right local team to you.</p>
+            <div class="form-grid">
+              <div class="form-group"><label for="street">Street address</label>
+                <input type="text" id="street" placeholder="123 Main St" autocomplete="street-address"></div>
+              <div class="form-grid two-col">
+                <div class="form-group"><label for="city">City</label>
+                  <input type="text" id="city" placeholder="City" autocomplete="address-level2"></div>
+                <div class="form-group"><label for="state">State</label>
+                  <input type="text" id="state" placeholder="State" autocomplete="address-level1"></div>
+              </div>
+              <div class="form-group"><label for="zip">ZIP code</label>
+                <input type="text" id="zip" placeholder="ZIP Code" autocomplete="postal-code" maxlength="10" inputmode="numeric"></div>
+            </div>
+            <div class="zip-warning" id="zipWarning">We may not have a local team in your area yet, but go ahead and submit. We'll do our best to help or connect you with a nearby location.</div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Press <kbd>Enter</kbd> to continue</span>
+              <button type="button" class="btn-primary" id="btn12" onclick="nextStep()"><span class="btn-text">Continue <span class="btn-arrow">&rarr;</span></span></button></div>
+          </section>
+
+          <!-- STEP 10: contact -->
+          <section class="step" id="step10">
+            <p class="mf-cat">Almost done</p>
+            <h2 class="mf-q">Confirm your info to schedule your <em>free</em> Home Efficiency Scan</h2>
+            <div class="value-badge">A <b>$399 value</b>, yours free. No SSN required. Zero impact to credit. Your info is never sold.</div>
+            <div class="form-grid two-col">
+              <div class="form-group"><label for="firstName">First name</label>
+                <input type="text" id="firstName" placeholder="First Name" autocomplete="given-name"></div>
+              <div class="form-group"><label for="lastName">Last name</label>
+                <input type="text" id="lastName" placeholder="Last Name" autocomplete="family-name"></div>
+            </div>
+            <div class="form-grid two-col">
+              <div class="form-group"><label for="email">Email address</label>
+                <input type="email" id="email" placeholder="you@email.com" autocomplete="email"></div>
+              <div class="form-group"><label for="phone">Phone number</label>
+                <input type="tel" id="phone" placeholder="(555) 123-4567" autocomplete="tel"></div>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button>
+              <button type="button" class="btn-primary" id="btnSubmit" onclick="submitForm()"><span class="btn-text">Schedule My Free Inspection <span class="btn-arrow">&rarr;</span></span><span class="spinner"></span></button></div>
+          </section>
+
+          <!-- STEP 11: thank you -->
+          <section class="step" id="step11">
+            <div class="mf-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <p class="mf-cat green">Request received</p>
+            <h2 class="mf-q">You're all set<em id="mfDoneName"></em>!</h2>
+            <p class="mf-help">Thank you for choosing MILO INSULATION&trade;. One of our insulation specialists will contact you shortly to confirm your details and get your free Home Efficiency Scan scheduled.</p>
+            <div class="submit-note" id="submitNote">We had trouble sending your info online. Please call us at <b id="submitNotePhone"></b> and we'll get your free scan scheduled right away.</div>
+            <ul class="ty-list">
+              <li>Expect a call or text within 24 hours</li>
+              <li>Your scan is valued at $399, yours free</li>
+              <li>No obligation. No pressure. Just honest answers.</li>
+            </ul>
+            <div class="mf-sum" id="mfSum"></div>
+            <p class="ty-phone" id="thankYouPhoneWrap">Questions in the meantime? Call us at <a href="#" id="thankYouPhoneLink"><span id="thankYouPhone"></span></a></p>
+            <div class="mf-testnote" id="mfTestNote">Test mode: nothing was sent to the CRM.</div>
+          </section>
+
+        </main>
+      </div>
     </div>
 
-    <!-- STEP 1: Gateway -->
-    <section class="step active" id="step1">
-      <div class="eyebrow">Quick Question</div>
-      <h1 class="q-title">Is your home uncomfortable in summer or winter?</h1>
-      <p class="q-sub">Hot spots, cold drafts, rooms that never feel right. Sound familiar?</p>
-      <div class="option-cards" data-field="uncomfortable">
-        <button type="button" class="option-card" data-value="yes">
-          <span class="oc-index">A</span>
-          <span class="oc-text"><strong>Yes</strong><em>Some rooms are always too hot or too cold</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="no">
-          <span class="oc-index">B</span>
-          <span class="oc-text"><strong>No</strong><em>My home stays comfortable year-round</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-      </div>
-    </section>
+    <footer class="mf-foot">
+      <div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure &amp; confidential. Your information is never shared or sold.</div>
+      <div>MILO INSULATION&trade; &middot; Nature's Very Best. &copy; 2026</div>
+    </footer>
+  </div>
+</div>
 
-    <!-- STEP 2: Homeowner check -->
-    <section class="step" id="step2">
-      <button type="button" class="back-link" onclick="prevStep()"><span class="chev">&larr;</span> Back</button>
-      <div class="eyebrow">Eligibility</div>
-      <h1 class="q-title">Are you the homeowner?</h1>
-      <p class="q-sub">Our free inspections are available to homeowners only</p>
-      <div class="option-cards" data-field="isHomeowner">
-        <button type="button" class="option-card" data-value="yes">
-          <span class="oc-index">A</span>
-          <span class="oc-text"><strong>Yes, I Own My Home</strong><em>Ready to see what's hiding in my attic</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="no">
-          <span class="oc-index">B</span>
-          <span class="oc-text"><strong>No, I'm Renting</strong><em>I'd like to share this with my landlord</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-      </div>
-    </section>
-
-    <!-- STEP 2B: Renter dead end -->
-    <section class="step" id="step2b">
-      <div class="terminal">
-        <div class="mark mark-navy">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M3 7.5 12 13l9-5.5M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h2>No worries, share this with your landlord!</h2>
-        <p>Insulation upgrades can increase property value and reduce tenant complaints. Forward this page to your property owner so they can schedule a free inspection.</p>
-        <div class="btn-row" style="max-width: 22rem; margin-inline: auto;">
-          <button type="button" class="btn-primary" id="btnShare" onclick="copyShareLink()">
-            <span class="btn-text">Copy Link to Share</span>
-          </button>
-        </div>
-        <div class="share-confirm" id="shareConfirm">Link copied!</div>
-        <div class="restart">
-          <button type="button" class="back-link" onclick="backFromRenter()" style="margin-bottom: 0;"><span class="chev">&larr;</span> Start Over</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 3: ZIP -->
-    <section class="step" id="step3">
-      <button type="button" class="back-link" onclick="prevStep()"><span class="chev">&larr;</span> Back</button>
-      <div class="eyebrow">Your Area</div>
-      <h1 class="q-title">Enter your ZIP code so we can check availability in your area</h1>
-      <p class="q-sub">We'll match you with a local insulation team near you</p>
-      <div class="form-grid">
-        <div class="form-group">
-          <input type="text" id="earlyZip" class="zip-input" placeholder="ZIP code" inputmode="numeric" maxlength="5" autocomplete="postal-code">
-        </div>
-      </div>
-      <div class="btn-row sticky-cta">
-        <button type="button" class="btn-primary" id="btn1" onclick="nextStep()">
-          <span class="btn-text">Check Availability <span class="btn-arrow">&rarr;</span></span>
-        </button>
-      </div>
-      <div class="trust-line">No obligation. Free inspection with zero pressure.</div>
-    </section>
-
-    <!-- STEP 4: ZIP result -->
-    <section class="step" id="step4">
-      <!-- Success -->
-      <div id="zipSuccess" style="display:none;">
-        <button type="button" class="back-link" onclick="prevStep()"><span class="chev">&larr;</span> Back</button>
-        <div class="eyebrow">Great News</div>
-        <h1 class="q-title" id="zipSuccessMsg">Great news! MILO INSULATION&trade; has openings this week in your area!</h1>
-        <p class="q-sub">Let's see if your home qualifies for a free inspection.</p>
-        <div class="btn-row sticky-cta">
-          <button type="button" class="btn-primary" onclick="nextStep()">
-            <span class="btn-text">Let's Go <span class="btn-arrow">&rarr;</span></span>
-          </button>
-        </div>
-      </div>
-      <!-- Not in area -->
-      <div id="zipNotFound" style="display:none;">
-        <div class="eyebrow eyebrow-orange">Not in Your Area Yet</div>
-        <h1 class="q-title">We're not currently servicing your area</h1>
-        <p class="q-sub">But we're growing fast! Give us a call and we'll do our best to help or connect you with a location near you.</p>
-        <div class="phone-cta btn-row">
-          <a href="tel:+18005746456" id="notInAreaPhone" class="btn-primary">
-            <span class="btn-text">Call <span id="notInAreaPhoneText">(800) 574-MILO</span></span>
-          </a>
-        </div>
-        <div style="text-align:center;">
-          <button type="button" class="back-link" onclick="prevStep()" style="margin-bottom: 0;"><span class="chev">&larr;</span> Try a Different ZIP</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 5: Top concern (multi-select) -->
-    <section class="step" id="step5">
-      <button type="button" class="back-link" onclick="prevStep()"><span class="chev">&larr;</span> Back</button>
-      <div class="eyebrow">Your Priority</div>
-      <h1 class="q-title">What's your biggest concern right now?</h1>
-      <p class="q-sub">Select all that apply</p>
-      <div class="option-cards multi-select" data-field="topConcern">
-        <button type="button" class="option-card" data-value="energy_bills">
-          <span class="oc-index">A</span>
-          <span class="oc-text"><strong>High Energy Bills</strong><em>My electric bill keeps going up</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="comfort">
-          <span class="oc-index">B</span>
-          <span class="oc-text"><strong>Comfort Issues</strong><em>Rooms that are too hot or too cold</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="air_quality">
-          <span class="oc-index">C</span>
-          <span class="oc-text"><strong>Indoor Air Quality</strong><em>Dust or stale air in the house</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="pests">
-          <span class="oc-index">D</span>
-          <span class="oc-text"><strong>Pests &amp; Rodents</strong><em>Critters nesting in the attic</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-      </div>
-      <div class="btn-row sticky-cta">
-        <button type="button" class="btn-primary" id="btn6" onclick="nextStep()" disabled>
-          <span class="btn-text">Continue <span class="btn-arrow">&rarr;</span></span>
-        </button>
-      </div>
-    </section>
-
-    <!-- STEP 6: Attic inspection history -->
-    <section class="step" id="step6">
-      <button type="button" class="back-link" onclick="prevStep()"><span class="chev">&larr;</span> Back</button>
-      <div class="eyebrow">Attic History</div>
-      <h1 class="q-title">Have you had your home inspected in the past 5 years?</h1>
-      <p class="q-sub">Most homeowners haven't, and that's exactly why we offer free inspections</p>
-      <div class="option-cards" data-field="atticInspected">
-        <button type="button" class="option-card" data-value="yes">
-          <span class="oc-index">A</span>
-          <span class="oc-text"><strong>Yes</strong><em>I've had someone look at it recently</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="no">
-          <span class="oc-index">B</span>
-          <span class="oc-text"><strong>No</strong><em>It's been a while, or never</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="unsure">
-          <span class="oc-index">C</span>
-          <span class="oc-text"><strong>Not Sure</strong><em>I honestly don't know</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-      </div>
-    </section>
-
-    <!-- STEP 7: Timeline -->
-    <section class="step" id="step7">
-      <button type="button" class="back-link" onclick="prevStep()"><span class="chev">&larr;</span> Back</button>
-      <div class="eyebrow">Timeline</div>
-      <h1 class="q-title">How soon are you looking to address this?</h1>
-      <p class="q-sub">No wrong answer. We're here when you're ready</p>
-      <div class="option-cards" data-field="timeline">
-        <button type="button" class="option-card" data-value="asap">
-          <span class="oc-index">A</span>
-          <span class="oc-text"><strong>As Soon as Possible</strong><em>I want to get this handled now</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="1to3months">
-          <span class="oc-index">B</span>
-          <span class="oc-text"><strong>Within 1 to 3 Months</strong><em>Planning ahead</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="researching">
-          <span class="oc-index">C</span>
-          <span class="oc-text"><strong>Just Researching</strong><em>Exploring my options</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-      </div>
-    </section>
-
-    <!-- STEP 8: Home size -->
-    <section class="step" id="step8">
-      <button type="button" class="back-link" onclick="prevStep()"><span class="chev">&larr;</span> Back</button>
-      <div class="eyebrow">Home Size</div>
-      <h1 class="q-title">Roughly what is the square footage of your home?</h1>
-      <p class="q-sub">Helps us give you the most accurate assessment</p>
-      <div class="option-cards" data-field="homeSize">
-        <button type="button" class="option-card" data-value="under1000">
-          <span class="oc-index">A</span>
-          <span class="oc-text"><strong>Less than 1,000 sq ft</strong><em>Smaller home or apartment</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="1000to2000">
-          <span class="oc-index">B</span>
-          <span class="oc-text"><strong>1,000 to 2,000 sq ft</strong><em>Average family home</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="2000to3000">
-          <span class="oc-index">C</span>
-          <span class="oc-text"><strong>2,000 to 3,000 sq ft</strong><em>Larger family home</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <button type="button" class="option-card" data-value="over3000">
-          <span class="oc-index">D</span>
-          <span class="oc-text"><strong>Over 3,000 sq ft</strong><em>Large home or estate</em></span>
-          <span class="oc-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-      </div>
-    </section>
-
-    <!-- STEP 9: Address -->
-    <section class="step" id="step9">
-      <button type="button" class="back-link" onclick="prevStep()"><span class="chev">&larr;</span> Back</button>
-      <div class="eyebrow">Property Location</div>
-      <h1 class="q-title">What's your address?</h1>
-      <p class="q-sub">We use this to route the right local team to you</p>
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="street">Street Address</label>
-          <input type="text" id="street" placeholder="123 Main St" autocomplete="street-address">
-        </div>
-        <div class="form-grid two-col" style="margin-bottom:0;">
-          <div class="form-group">
-            <label for="city">City</label>
-            <input type="text" id="city" placeholder="City" autocomplete="address-level2">
-          </div>
-          <div class="form-group">
-            <label for="state">State</label>
-            <input type="text" id="state" placeholder="State" autocomplete="address-level1">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="zip">ZIP Code</label>
-          <input type="text" id="zip" placeholder="ZIP Code" autocomplete="postal-code" maxlength="10" inputmode="numeric">
-        </div>
-      </div>
-      <div class="zip-warning" id="zipWarning">We may not have a local team in your area yet, but go ahead and submit. We'll do our best to help or connect you with a nearby location.</div>
-      <div class="btn-row sticky-cta">
-        <button type="button" class="btn-primary" id="btn12" onclick="nextStep()">
-          <span class="btn-text">Continue <span class="btn-arrow">&rarr;</span></span>
-        </button>
-      </div>
-    </section>
-
-    <!-- STEP 10: Contact -->
-    <section class="step" id="step10">
-      <button type="button" class="back-link" onclick="prevStep()"><span class="chev">&larr;</span> Back</button>
-      <div class="eyebrow">Almost Done</div>
-      <h1 class="q-title">Confirm your info to schedule your free home efficiency scan</h1>
-      <div class="value-badge">A <b>$399 value</b>, yours free. No SSN required. Zero impact to credit. Your info is never sold.</div>
-      <div class="form-grid two-col">
-        <div class="form-group">
-          <label for="firstName">First Name</label>
-          <input type="text" id="firstName" placeholder="First Name" autocomplete="given-name">
-        </div>
-        <div class="form-group">
-          <label for="lastName">Last Name</label>
-          <input type="text" id="lastName" placeholder="Last Name" autocomplete="family-name">
-        </div>
-      </div>
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" placeholder="you@email.com" autocomplete="email">
-        </div>
-        <div class="form-group">
-          <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" placeholder="(555) 123-4567" autocomplete="tel">
-        </div>
-      </div>
-      <div class="btn-row sticky-cta">
-        <button type="button" class="btn-primary" id="btnSubmit" onclick="submitForm()">
-          <span class="btn-text">Schedule My Free Inspection <span class="btn-arrow">&rarr;</span></span>
-          <span class="spinner"></span>
-        </button>
-      </div>
-    </section>
-
-    <!-- STEP 11: Thank you -->
-    <section class="step" id="step11">
-      <div class="terminal">
-        <div class="mark">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h2>You're all set!</h2>
-        <p>Thank you for choosing MILO INSULATION&trade;. One of our insulation specialists will contact you shortly to confirm your details and get your free Home Efficiency Scan scheduled.</p>
-        <div class="submit-note" id="submitNote">We had trouble sending your info online. Please call us at <b id="submitNotePhone"></b> and we'll get your free scan scheduled right away.</div>
-        <ul class="ty-list">
-          <li>Expect a call or text within 24 hours</li>
-          <li>Your scan is valued at $399, yours free</li>
-          <li>No obligation. No pressure. Just honest answers.</li>
-        </ul>
-        <p class="ty-phone" id="thankYouPhoneWrap">Questions in the meantime? Call us at <a href="#" id="thankYouPhoneLink"><span id="thankYouPhone"></span></a></p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="form-footer">
-    <div class="lock-text">
-      <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
-      Secure &amp; confidential. Your information is never shared or sold.
-    </div>
-    <div class="copyright">MILO INSULATION&trade; &middot; Nature's Very Best. &copy; 2026</div>
-  </footer>
+<script>
+/* Presentation layer only: rail, progress, keyboard, summary. No data or routing logic lives here. */
+(function () {
+  var RAIL = { '1': 0, '2': 1, '2b': 1, '3': 2, '4': 2, '5': 3, '6': 4, '7': 5, '8': 6, '9': 7, '10': 8 };
+  var LABELS = ['Comfort', 'Homeowner', 'ZIP code', 'Biggest concern', 'Attic history', 'Timeline', 'Home size', 'Address', 'Contact'];
+  var FIELD_STEP = { 0: 'step1', 1: 'step2', 3: 'step5', 4: 'step6', 5: 'step7', 6: 'step8' };
+  var ORDER = ['1', '2', '2b', '3', '4', '5', '6', '7', '8', '9', '10', '11'];
+  var last = '1';
+  function picked(stepId) {
+    var out = [];
+    document.querySelectorAll('#' + stepId + ' .option-card.selected .t').forEach(function (t) { out.push(t.textContent); });
+    return out.join(', ');
+  }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  window.__mfStep = function (n, data) {
+    var key = String(n), done = key === '11';
+    var idx = done ? LABELS.length : RAIL[key];
+    var body = document.getElementById('mfBody');
+    if (body) body.classList.toggle('back', ORDER.indexOf(key) < ORDER.indexOf(last));
+    last = key;
+    var bar = document.getElementById('mfBar');
+    if (bar) bar.style.width = (done ? 100 : Math.round((idx / LABELS.length) * 100)) + '%';
+    var num = document.getElementById('mfNum'), lab = document.getElementById('mfLabel');
+    if (!done) { if (num) num.textContent = idx + 1; if (lab) lab.textContent = LABELS[idx]; }
+    document.querySelectorAll('#mfSteps li').forEach(function (li, i) {
+      li.classList.toggle('cur', i === idx);
+      li.classList.toggle('done', i < idx);
+      var v = li.querySelector('.v'), val = '';
+      if (i < idx) {
+        if (FIELD_STEP[i]) val = picked(FIELD_STEP[i]);
+        else if (i === 2) val = (data && data.zip) || '';
+        else if (i === 7) val = (data && data.city) || '';
+        else if (i === 8) val = (data && data.firstName) || '';
+      }
+      if (v) v.textContent = val;
+    });
+    /* ZIP result screen: hide the Let's Go button when out of area */
+    if (key === '4') {
+      var ok = document.getElementById('zipSuccess').style.display !== 'none';
+      document.getElementById('zipGo').style.display = ok ? '' : 'none';
+      document.getElementById('zipHint').style.display = ok ? '' : 'none';
+      document.getElementById('zipBack').innerHTML = ok ? '&larr; Back' : '&larr; Try a Different ZIP';
+    }
+    if (done && data) {
+      var nm = document.getElementById('mfDoneName');
+      if (nm && data.firstName) nm.textContent = ', ' + data.firstName;
+      var rows = [
+        ['Name', data.firstName + ' ' + data.lastName],
+        ['Phone', data.phone],
+        ['Address', [data.street, data.city, data.state, data.zip].filter(Boolean).join(', ')],
+        ['Biggest concern', picked('step5')],
+        ['Timeline', picked('step7')],
+        ['Home size', picked('step8')]
+      ];
+      var sum = document.getElementById('mfSum');
+      if (sum) sum.innerHTML = rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span>' + esc(r[1] || 'Not provided') + '</div>'; }).join('');
+      if (window.__miloTest) document.getElementById('mfTestNote').classList.add('show');
+    }
+    var card = document.getElementById('mfCard');
+    if (card) {
+      var r = card.getBoundingClientRect();
+      if (last !== '1' && (r.top < 0 || r.top > 24)) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.pageYOffset + r.top - 14, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    /* focus first field on input steps (desktop only, avoids popping the phone keyboard) */
+    if (window.matchMedia && window.matchMedia('(min-width: 981px)').matches) {
+      var first = document.querySelector('#step' + key + ' input');
+      if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    }
+  };
+  /* Double-tap guard: a single-select answer auto-advances after 350ms; ignore further taps until the next step shows */
+  var lockUntil = 0;
+  document.addEventListener('click', function (e) {
+    var card = e.target && e.target.closest ? e.target.closest('.option-card') : null;
+    if (!card) return;
+    var group = card.closest('.option-cards');
+    if (!group || group.classList.contains('multi-select')) return;
+    if (Date.now() < lockUntil || !card.closest('.step.active')) { e.stopPropagation(); e.preventDefault(); return; }
+    lockUntil = Date.now() + 600;
+  }, true);
+  var _step = window.__mfStep;
+  window.__mfStep = function (n, d) { lockUntil = 0; return _step(n, d); };
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var step = document.querySelector('.step.active');
+    if (!step) return;
+    var tag = (e.target && e.target.tagName) || '';
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA';
+    if (e.key === 'Enter') {
+      if (e.target && e.target.id === 'earlyZip') return; /* handled by the form logic */
+      if (tag === 'BUTTON' || tag === 'A') return;
+      var btn = step.querySelector('.mf-nav .btn-primary');
+      if (btn && !btn.disabled && btn.style.display !== 'none') { e.preventDefault(); btn.click(); }
+      return;
+    }
+    if (!typing && /^[1-9]$/.test(e.key)) {
+      var opts = step.querySelectorAll('.option-card');
+      var o = opts[parseInt(e.key, 10) - 1];
+      if (o) { e.preventDefault(); o.click(); }
+    }
+  });
+})();
+</script>
 
   <script>
   (function() {
@@ -1054,7 +626,7 @@
     // ----------- META PIXEL -----------
     var pixelsInitialized = {};
     function ensurePixel(pixelId) {
-      if (!pixelId) return false;
+      if (!pixelId || window.__miloTest) return false;
       if (!window.fbq) {
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
         n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -1128,7 +700,7 @@
       var meta = document.getElementById('stepMeta');
       var hideMeta = (n === THANK_YOU_STEP || n === RENTER_STEP);
       if (meta) meta.style.display = hideMeta ? 'none' : 'flex';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.__mfStep) window.__mfStep(n, formData);
     }
 
     function showRenterDeadEnd() {
@@ -1344,6 +916,7 @@
 
       fetchLocationConfig(targetLocId).then(function(locCfg) {
         var webhookUrl = (locCfg && locCfg.webhookUrl) ? locCfg.webhookUrl : '';
+        if (window.__miloTest) webhookUrl = '';
 
         var payload = {
           firstName: formData.firstName,
@@ -1461,5 +1034,7 @@
     }
   })();
   </script>
+
+<script>if (window.__mfStep) window.__mfStep(1, null);</script>
 </body>
 </html>
