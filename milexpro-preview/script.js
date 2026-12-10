@@ -7,7 +7,7 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PAGES = ['home', 'milex', 'science', 'envelope', 'compliance', 'partner'];
+  const PAGES = ['home', 'milex', 'science', 'envelope', 'compliance', 'partner', 'plans'];
   // Multi-page (GHL) build sets <html data-static-page="...">; nav links are real URLs there.
   const STATIC_PAGE = document.documentElement.getAttribute('data-static-page');
 

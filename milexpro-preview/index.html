@@ -870,6 +870,519 @@
 
 </section>
 
+<!-- ============================================================
+     PAGE: SUBMIT YOUR PLANS (multi-step builder form, 12/10/26)
+     Submission endpoint not wired yet (GHL fields + JobNimbus mapping pending).
+     ============================================================ -->
+<section class="page" id="page-plans" data-page="plans">
+<style>
+/* ── MILEXPRO plans form: black + orange block look ── */
+.pf { background: var(--ink); color: #fff; padding: calc(var(--nav-h) + clamp(2rem, 5vw, 4rem)) 0 clamp(3rem, 7vw, 6rem); position: relative; overflow: hidden; }
+.pf::before { content: ""; position: absolute; right: -6vw; top: 8%; width: 42vw; height: 42vw; background: radial-gradient(circle, rgba(255,130,0,.16), transparent 65%); pointer-events: none; }
+.pf-grid { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.pf-rail { position: sticky; top: calc(var(--nav-h) + 2rem); }
+.pf-rail .eyebrow { color: var(--orange); }
+.pf-title { font-family: var(--display); text-transform: uppercase; font-size: clamp(3rem, 6.4vw, 6rem); line-height: .9; margin: .4rem 0 1.2rem; color: #fff; }
+.pf-title em { font-style: normal; color: var(--orange); }
+.pf-lede { color: rgba(255,255,255,.72); max-width: 30rem; margin-bottom: 2rem; }
+.pf-steps { list-style: none; margin: 0 0 2rem; padding: 0; border-top: 1px solid rgba(255,255,255,.14); }
+.pf-steps li { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; gap: .8rem; padding: .72rem 0; border-bottom: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.45); font-weight: 600; font-size: .92rem; transition: color .25s; }
+.pf-steps li .n { font-family: var(--display); font-size: 1.15rem; color: rgba(255,255,255,.3); }
+.pf-steps li .v { font-weight: 500; font-size: .8rem; color: rgba(255,255,255,.55); max-width: 11rem; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-steps li.cur { color: #fff; }
+.pf-steps li.cur .n { color: var(--orange); }
+.pf-steps li.done { color: rgba(255,255,255,.8); }
+.pf-steps li.done .n { color: var(--ink); background: var(--orange); width: 1.8rem; height: 1.8rem; display: grid; place-items: center; font-size: .95rem; }
+.pf-call { display: flex; gap: .9rem; align-items: center; padding: 1rem 1.1rem; background: rgba(255,255,255,.05); border-left: 4px solid var(--orange); font-size: .92rem; color: rgba(255,255,255,.75); }
+.pf-call a { color: #fff; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.pf-call a:hover { color: var(--orange); }
+
+.pf-card { background: #181818; border: 1px solid rgba(255,255,255,.1); border-top: 6px solid var(--orange); box-shadow: 0 40px 90px rgba(0,0,0,.45); min-height: 34rem; display: flex; flex-direction: column; }
+.pf-bar { height: 6px; background: rgba(255,255,255,.08); }
+.pf-bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .45s var(--ease); }
+.pf-meta { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem clamp(1.4rem, 3.5vw, 2.8rem) 0; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.pf-meta b { color: var(--orange); font-weight: 800; }
+.pf-body { position: relative; flex: 1; padding: clamp(1.4rem, 3.5vw, 2.8rem); }
+.pf-step { display: none; }
+.pf-step.on { display: block; animation: pfIn .45s var(--ease) both; }
+.pf-step.back { animation-name: pfInBack; }
+@keyframes pfIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes pfInBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pf-step.on { animation: none; } .pf-bar i { transition: none; } }
+.pf-cat { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin: 0 0 .6rem; }
+.pf-q { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: .95; color: #fff; margin: 0 0 .8rem; }
+.pf-q em { font-style: normal; color: var(--orange); }
+.pf-help { color: rgba(255,255,255,.62); margin: 0 0 1.8rem; max-width: 36rem; font-size: .98rem; }
+
+.pf-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .9rem; }
+.pf-opt { position: relative; text-align: left; background: #222; color: #fff; border: 2px solid rgba(255,255,255,.12); padding: 1.3rem 1.2rem 1.2rem; min-height: 9.5rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; font: inherit; transition: border-color .2s, background .2s, transform .2s, color .2s; }
+.pf-opt:hover { border-color: var(--orange); transform: translateY(-3px); }
+.pf-opt:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.pf-opt svg { width: 2.4rem; height: 2.4rem; stroke: var(--orange); transition: stroke .2s; }
+.pf-opt .t { font-family: var(--display); text-transform: uppercase; font-size: 1.45rem; line-height: 1; }
+.pf-opt .d { display: block; font-size: .8rem; color: rgba(255,255,255,.55); margin-top: .35rem; line-height: 1.35; }
+.pf-opt .k { position: absolute; top: .8rem; right: .8rem; width: 1.6rem; height: 1.6rem; border: 1px solid rgba(255,255,255,.25); display: grid; place-items: center; font-size: .72rem; font-weight: 800; color: rgba(255,255,255,.55); }
+.pf-opt[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.pf-opt[aria-pressed="true"] svg { stroke: var(--ink); }
+.pf-opt[aria-pressed="true"] .d { color: rgba(17,17,17,.75); }
+.pf-opt[aria-pressed="true"] .k { border-color: var(--ink); color: var(--ink); background: rgba(255,255,255,.25); }
+.pf-opts.short .pf-opt { min-height: 6.5rem; }
+
+.pf-field { display: block; margin-bottom: 1.05rem; }
+.pf-field > span { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: .45rem; }
+.pf-field > span i { font-style: normal; color: var(--orange); }
+.pf input[type=text], .pf input[type=email], .pf input[type=tel], .pf input[type=date], .pf textarea {
+  width: 100%; background: #0f0f0f; color: #fff; border: 2px solid rgba(255,255,255,.14); border-radius: 0; padding: .95rem 1rem; font: inherit; font-size: 1.02rem; color-scheme: dark; transition: border-color .2s, box-shadow .2s; }
+.pf textarea { min-height: 7.5rem; resize: vertical; }
+.pf input:focus, .pf textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 6px 0 -2px var(--orange); }
+.pf input.bad, .pf textarea.bad { border-color: #ff4d4d; }
+.pf-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.pf-big { font-family: var(--display) !important; font-size: clamp(2rem, 4vw, 2.8rem) !important; letter-spacing: .18em; text-align: center; max-width: 18rem; }
+.pf-date { max-width: 20rem; font-size: 1.15rem !important; }
+.pf-err { min-height: 1.3rem; color: #ff6b6b; font-size: .85rem; font-weight: 600; margin: .2rem 0 0; }
+.pf-zipmsg { display: none; margin-top: 1rem; padding: .9rem 1.1rem; border-left: 4px solid var(--orange); background: rgba(255,130,0,.1); font-size: .92rem; color: rgba(255,255,255,.85); max-width: 34rem; }
+.pf-zipmsg.on { display: block; }
+.pf-zipmsg b { color: var(--orange); }
+
+.pf-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .6rem; padding: 2.2rem 1.4rem; border: 2px dashed rgba(255,130,0,.65); background: repeating-linear-gradient(135deg, rgba(255,130,0,.05) 0 14px, transparent 14px 28px); cursor: pointer; transition: background .2s, border-color .2s; }
+.pf-drop:hover, .pf-drop.drag { border-color: var(--orange); background: rgba(255,130,0,.14); }
+.pf-drop svg { width: 3rem; height: 3rem; stroke: var(--orange); }
+.pf-drop strong { font-family: var(--display); text-transform: uppercase; font-size: 1.5rem; font-weight: 400; }
+.pf-drop small { color: rgba(255,255,255,.55); }
+.pf-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.pf-files { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.pf-files li { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: .8rem; align-items: center; padding: .65rem .8rem; background: #222; border-left: 4px solid var(--orange); font-size: .9rem; }
+.pf-files .ext { background: var(--orange); color: var(--ink); font-weight: 800; font-size: .66rem; text-align: center; padding: .35rem 0; }
+.pf-files .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-files .nm small { display: block; color: rgba(255,255,255,.5); }
+.pf-files button { background: none; border: 0; color: rgba(255,255,255,.6); font-size: 1.4rem; cursor: pointer; line-height: 1; padding: .2rem .4rem; }
+.pf-files button:hover { color: var(--orange); }
+
+.pf-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.1); }
+.pf-back { background: none; border: 0; color: rgba(255,255,255,.65); font: inherit; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; cursor: pointer; padding: .6rem 0; }
+.pf-back:hover { color: var(--orange); }
+.pf-back[hidden] { visibility: hidden; display: block; }
+.pf-skip { background: none; border: 0; color: rgba(255,255,255,.6); font: inherit; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; margin-top: 1rem; padding: 0; }
+.pf-skip:hover { color: var(--orange); }
+.pf-hint { font-size: .74rem; color: rgba(255,255,255,.4); }
+.pf-hint kbd { font: inherit; font-weight: 800; border: 1px solid rgba(255,255,255,.25); padding: .05rem .35rem; color: rgba(255,255,255,.6); }
+.pf .btn[disabled] { opacity: .55; cursor: wait; }
+.pf-legal { font-size: .78rem; color: rgba(255,255,255,.45); margin: .4rem 0 0; }
+
+.pf-done { text-align: left; }
+.pf-done .tick { width: 4.4rem; height: 4.4rem; background: var(--orange); display: grid; place-items: center; margin-bottom: 1.6rem; }
+.pf-done .tick svg { width: 2.4rem; height: 2.4rem; stroke: var(--ink); }
+.pf-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.1); margin: 1.6rem 0; }
+.pf-sum div { background: #181818; padding: .85rem 1rem; }
+.pf-sum span { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: .2rem; }
+.pf-preview { margin-top: 1.2rem; padding: .7rem .9rem; border: 1px dashed rgba(255,255,255,.3); font-size: .8rem; color: rgba(255,255,255,.6); }
+
+@media (max-width: 980px) {
+  .pf-grid { grid-template-columns: 1fr; }
+  .pf-rail { position: static; }
+  .pf-steps, .pf-call { display: none; }
+  .pf-title { font-size: clamp(2.8rem, 12vw, 4rem); }
+  .pf-lede { margin-bottom: 1.2rem; }
+}
+@media (max-width: 560px) {
+  .pf-opts { grid-template-columns: 1fr; }
+  .pf-opt { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; padding: 1rem 3rem 1rem 1rem; }
+  .pf-opt svg { flex: none; width: 2rem; height: 2rem; }
+  .pf-row2 { grid-template-columns: 1fr; }
+  .pf-hint { display: none; }
+  .pf-opt .k { display: none; }
+  .pf-opt { padding-right: 1rem; }
+  .pf-sum { grid-template-columns: 1fr; }
+  .pf-card { min-height: 0; }
+}
+@media (min-width: 1800px) { .pf-card { min-height: 38rem; } }
+</style>
+
+<div class="pf grain">
+  <div class="container pf-grid">
+    <aside class="pf-rail">
+      <p class="eyebrow">Builders &amp; contractors</p>
+      <h1 class="pf-title">Submit your <em>plans.</em></h1>
+      <p class="pf-lede">Seven quick steps. Our estimating team scopes the attic, walls, exterior and interior sound control, then builds your customized MILEXPRO&trade; spec.</p>
+      <ol class="pf-steps" id="pfSteps">
+        <li data-s="0"><span class="n">01</span>Your role<span class="v"></span></li>
+        <li data-s="1"><span class="n">02</span>Project type<span class="v"></span></li>
+        <li data-s="2"><span class="n">03</span>Soundproofing<span class="v"></span></li>
+        <li data-s="3"><span class="n">04</span>Start date<span class="v"></span></li>
+        <li data-s="4"><span class="n">05</span>Project ZIP<span class="v"></span></li>
+        <li data-s="5"><span class="n">06</span>Plans &amp; notes<span class="v"></span></li>
+        <li data-s="6"><span class="n">07</span>Contact<span class="v"></span></li>
+      </ol>
+      <div class="pf-call"><span>Prefer to talk it through?</span><a href="tel:+18775564539">(877) 55-MILEX</a></div>
+    </aside>
+
+    <div class="pf-card" id="plansForm" aria-live="polite">
+      <div class="pf-bar" aria-hidden="true"><i id="pfBar"></i></div>
+      <div class="pf-meta"><span>Step <b id="pfNum">1</b> of 7</span><span id="pfLabel">Your role</span></div>
+      <form class="pf-body" id="pfForm" novalidate>
+
+        <!-- 1 ROLE -->
+        <div class="pf-step on" data-step="0" data-label="Your role">
+          <p class="pf-cat">Your role</p>
+          <h2 class="pf-q">Who's submitting <em>the plans?</em></h2>
+          <p class="pf-help">Pick the one that fits best.</p>
+          <div class="pf-opts" role="group" aria-label="Your role" data-name="industry">
+            <button type="button" class="pf-opt" data-value="Builder" aria-pressed="false"><span class="k">1</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/><path d="M9 14l6 6M15 14l-6 6"/></svg>
+              <span><span class="t">Builder</span><span class="d">Production, semi-custom or custom homes</span></span></button>
+            <button type="button" class="pf-opt" data-value="General contractor" aria-pressed="false"><span class="k">2</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M2 16h20v3H2z"/><path d="M10 8V5h4v3"/></svg>
+              <span><span class="t">General contractor</span><span class="d">Running the job for an owner or developer</span></span></button>
+            <button type="button" class="pf-opt" data-value="Other" aria-pressed="false"><span class="k">3</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+              <span><span class="t">Other</span><span class="d">Architect, designer, developer or owner</span></span></button>
+          </div>
+        </div>
+
+        <!-- 2 PROJECT TYPE -->
+        <div class="pf-step" data-step="1" data-label="Project type">
+          <p class="pf-cat">Project type</p>
+          <h2 class="pf-q">Residential or <em>commercial?</em></h2>
+          <p class="pf-help">What kind of job are these plans for?</p>
+          <div class="pf-opts" role="group" aria-label="Project type" data-name="project_type">
+            <button type="button" class="pf-opt" data-value="Residential" aria-pressed="false"><span class="k">1</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+              <span><span class="t">Residential</span><span class="d">Single-family, townhome or multifamily</span></span></button>
+            <button type="button" class="pf-opt" data-value="Commercial" aria-pressed="false"><span class="k">2</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg>
+              <span><span class="t">Commercial</span><span class="d">Office, retail, light industrial and more</span></span></button>
+          </div>
+        </div>
+
+        <!-- 3 SOUNDPROOFING -->
+        <div class="pf-step" data-step="2" data-label="Soundproofing">
+          <p class="pf-cat">Interior sound control</p>
+          <h2 class="pf-q">Any interior walls that need <em>soundproofing?</em></h2>
+          <p class="pf-help">TimberBatt&trade; Acoustic is common in primary suites, bathrooms and laundry rooms. If yes, we'll go over the rooms with you when we call.</p>
+          <div class="pf-opts short" role="group" aria-label="Soundproofing" data-name="soundproofing">
+            <button type="button" class="pf-opt" data-value="Yes" aria-pressed="false"><span class="k">1</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+              <span><span class="t">Yes</span></span></button>
+            <button type="button" class="pf-opt" data-value="No" aria-pressed="false"><span class="k">2</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>
+              <span><span class="t">No</span></span></button>
+            <button type="button" class="pf-opt" data-value="Not sure yet" aria-pressed="false"><span class="k">3</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg>
+              <span><span class="t">Not sure yet</span></span></button>
+          </div>
+        </div>
+
+        <!-- 4 START DATE -->
+        <div class="pf-step" data-step="3" data-label="Start date">
+          <p class="pf-cat">Timeline</p>
+          <h2 class="pf-q">Estimated project <em>start date?</em></h2>
+          <p class="pf-help">A best guess is fine. It helps us line up delivery and crew time.</p>
+          <label class="pf-field"><span>Estimated start date</span>
+            <input type="date" id="pfDate" class="pf-date" name="estimated_start_date">
+          </label>
+          <p class="pf-err" id="pfDateErr"></p>
+          <button type="button" class="pf-skip" id="pfDateSkip">Not sure yet, skip this step</button>
+        </div>
+
+        <!-- 5 ZIP -->
+        <div class="pf-step" data-step="4" data-label="Project ZIP">
+          <p class="pf-cat">Project location</p>
+          <h2 class="pf-q">Where's the <em>project?</em></h2>
+          <p class="pf-help">Enter the jobsite ZIP code so the right local team gets your plans.</p>
+          <label class="pf-field"><span>Jobsite ZIP code <i>*</i></span>
+            <input type="text" id="pfZip" class="pf-big" name="postal_code" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="00000">
+          </label>
+          <p class="pf-err" id="pfZipErr"></p>
+          <div class="pf-zipmsg" id="pfZipMsg"></div>
+        </div>
+
+        <!-- 6 PLANS + NOTES -->
+        <div class="pf-step" data-step="5" data-label="Plans &amp; notes">
+          <p class="pf-cat">Your plans</p>
+          <h2 class="pf-q">Upload your <em>plans.</em></h2>
+          <p class="pf-help">PDF blueprints work best. You can add more than one file.</p>
+          <label class="pf-drop" id="pfDrop">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg>
+            <strong>Drop files here</strong>
+            <small>or click to browse &middot; PDF, JPG or PNG &middot; up to 25 MB each</small>
+            <input type="file" id="pfFile" name="plans" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+          </label>
+          <ul class="pf-files" id="pfFiles"></ul>
+          <p class="pf-err" id="pfFileErr"></p>
+          <label class="pf-field" style="margin-top:1rem;"><span>Special instructions</span>
+            <textarea id="pfNotes" name="special_instructions" placeholder="Lot or community name, plan number, phases, anything we should know."></textarea>
+          </label>
+        </div>
+
+        <!-- 7 CONTACT -->
+        <div class="pf-step" data-step="6" data-label="Contact">
+          <p class="pf-cat">Last step</p>
+          <h2 class="pf-q">Where should we send <em>your spec?</em></h2>
+          <label class="pf-field"><span>Company name <i>*</i></span>
+            <input type="text" id="pfCompany" name="company_name" autocomplete="organization" placeholder="Company name"></label>
+          <div class="pf-row2">
+            <label class="pf-field"><span>First name <i>*</i></span>
+              <input type="text" id="pfFirst" name="first_name" autocomplete="given-name" placeholder="First name"></label>
+            <label class="pf-field"><span>Last name <i>*</i></span>
+              <input type="text" id="pfLast" name="last_name" autocomplete="family-name" placeholder="Last name"></label>
+          </div>
+          <div class="pf-row2">
+            <label class="pf-field"><span>Email <i>*</i></span>
+              <input type="email" id="pfEmail" name="email" autocomplete="email" placeholder="you@company.com"></label>
+            <label class="pf-field"><span>Phone <i>*</i></span>
+              <input type="tel" id="pfPhone" name="phone" autocomplete="tel" placeholder="(555) 123-4567"></label>
+          </div>
+          <p class="pf-err" id="pfContactErr"></p>
+          <p class="pf-legal">By submitting, you agree that MILEXPRO&trade; may contact you by phone, text or email about this project.</p>
+        </div>
+
+        <!-- DONE -->
+        <div class="pf-step pf-done" data-step="7" data-label="Submitted">
+          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="square"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <p class="pf-cat">Plans received</p>
+          <h2 class="pf-q">Thanks, <em id="pfDoneName">builder.</em></h2>
+          <p class="pf-help">Our estimating team will review your plans and reach out to scope the envelope. Questions in the meantime? Call <a href="tel:+18775564539" style="color:#fff;font-weight:800;">(877) 55-MILEX</a>.</p>
+          <div class="pf-sum" id="pfSum"></div>
+          <div class="pf-preview" id="pfPreviewNote" hidden>Preview mode: this form isn't connected yet, so nothing was sent.</div>
+        </div>
+
+        <div class="pf-nav" id="pfNav">
+          <button type="button" class="pf-back" id="pfBack" hidden>&larr; Back</button>
+          <span class="pf-hint" id="pfHint">Press <kbd>Enter</kbd> to continue</span>
+          <button type="submit" class="btn btn-orange btn-lg" id="pfNext">Continue<span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+/* MILEXPRO plans form. Inline, no DOMContentLoaded (GHL loader v7 safe). */
+(function () {
+  var CONFIG = {
+    endpoint: '',               /* GHL submission endpoint: set once custom fields + JobNimbus mapping are built */
+    leadSource: 'MILEX PRO WEBSITE',
+    contactType: 'MILEX PRO Builder',
+    zipLookup: 'https://betterbranding.github.io/milo-scripts/zip-lookup.json',
+    maxFileMB: 25
+  };
+  var root = document.getElementById('plansForm');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  var form = document.getElementById('pfForm');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('.pf-step'));
+  var LAST = 6, cur = 0;
+  var data = { industry: '', project_type: '', soundproofing: '', estimated_start_date: '', postal_code: '', zip_route: '', special_instructions: '', company_name: '', first_name: '', last_name: '', email: '', phone: '' };
+  var files = [];
+  var zipMap = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* "Submit Your Plans" buttons on this page scroll to the form instead of opening the call panel */
+  document.addEventListener('click', function (e) {
+    var cta = e.target.closest && e.target.closest('[data-cta]');
+    if (!cta || !root.offsetParent) return;
+    e.preventDefault(); e.stopPropagation();
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, true);
+
+  function railValue(i, v) {
+    var li = document.querySelector('#pfSteps li[data-s="' + i + '"] .v');
+    if (li) li.textContent = v || '';
+  }
+  function render(dir) {
+    steps.forEach(function (s, i) {
+      var on = i === cur;
+      s.classList.toggle('on', on);
+      s.classList.toggle('back', on && dir < 0);
+    });
+    var done = cur > LAST;
+    $('pfBar').style.width = (done ? 100 : (cur / (LAST + 1)) * 100 + 4) + '%';
+    $('pfNum').textContent = Math.min(cur + 1, LAST + 1);
+    $('pfLabel').textContent = steps[cur].getAttribute('data-label').replace('&amp;', '&');
+    document.querySelectorAll('#pfSteps li').forEach(function (li) {
+      var i = +li.getAttribute('data-s');
+      li.classList.toggle('cur', i === cur);
+      li.classList.toggle('done', i < cur);
+      li.querySelector('.n').textContent = i < cur ? '\u2713' : ('0' + (i + 1));
+    });
+    $('pfBack').hidden = cur === 0 || done;
+    $('pfNav').style.display = done ? 'none' : '';
+    var isOpt = !!steps[cur].querySelector('.pf-opts');
+    $('pfHint').style.visibility = isOpt ? 'hidden' : '';
+    var nb = $('pfNext');
+    nb.innerHTML = (cur === LAST ? 'Submit my plans' : (cur === 5 && !files.length ? 'Continue without files' : 'Continue')) + '<span class="btn-arrow" aria-hidden="true">&rarr;</span>';
+    var first = steps[cur].querySelector('input:not([type=file]), textarea, .pf-opt[aria-pressed="true"], .pf-opt');
+    if (first && cur > 0 && window.matchMedia('(min-width: 981px)').matches) setTimeout(function () { first.focus({ preventScroll: true }); }, 60);
+  }
+  function go(n) {
+    var dir = n > cur ? 1 : -1;
+    cur = n; render(dir);
+    var top = root.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* option cards */
+  form.querySelectorAll('.pf-opts').forEach(function (group) {
+    var name = group.getAttribute('data-name');
+    group.addEventListener('click', function (e) {
+      var b = e.target.closest('.pf-opt'); if (!b) return;
+      group.querySelectorAll('.pf-opt').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      data[name] = b.getAttribute('data-value');
+      railValue(cur, data[name]);
+      var here = cur;
+      setTimeout(function () { if (cur === here) go(cur + 1); }, 320);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!root.offsetParent || cur > LAST) return;
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA') return;
+    var n = parseInt(e.key, 10);
+    var opts = steps[cur].querySelectorAll('.pf-opt');
+    if (n && opts[n - 1]) { opts[n - 1].click(); }
+  });
+
+  /* date */
+  var d = $('pfDate');
+  var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  d.min = today.toISOString().slice(0, 10);
+  $('pfDateSkip').addEventListener('click', function () { d.value = ''; data.estimated_start_date = ''; railValue(3, 'Not sure'); go(4); });
+
+  /* ZIP */
+  var z = $('pfZip');
+  function loadZips() {
+    if (zipMap) return Promise.resolve(zipMap);
+    return fetch(CONFIG.zipLookup).then(function (r) { return r.json(); }).then(function (j) { zipMap = j; return j; }).catch(function () { zipMap = {}; return zipMap; });
+  }
+  loadZips();
+  function zipMessage() {
+    var v = z.value, m = $('pfZipMsg');
+    if (!/^\d{5}$/.test(v)) { m.classList.remove('on'); data.zip_route = ''; return; }
+    var n = +v.slice(0, 3);
+    var inTxOk = (n >= 730 && n <= 749) || (n >= 750 && n <= 799) || n === 885;
+    var route = zipMap && zipMap[v] ? zipMap[v] : '';
+    data.zip_route = route;
+    m.innerHTML = route ? '<b>Good news.</b> That jobsite is inside our current service area.'
+      : inTxOk ? '<b>Texas and Oklahoma.</b> Our team will confirm the closest crew for this jobsite.'
+      : '<b>We\u2019re expanding soon.</b> Send your plans anyway and we\u2019ll reach out about coverage.';
+    m.classList.add('on');
+  }
+  z.addEventListener('input', function () {
+    z.value = z.value.replace(/\D/g, '').slice(0, 5); z.classList.remove('bad'); $('pfZipErr').textContent = '';
+    if (z.value.length === 5) loadZips().then(zipMessage); else zipMessage();
+  });
+
+  /* files */
+  var fi = $('pfFile'), drop = $('pfDrop');
+  function fmt(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+  function drawFiles() {
+    var ul = $('pfFiles'); ul.innerHTML = '';
+    files.forEach(function (f, i) {
+      var li = document.createElement('li');
+      var ext = (f.name.split('.').pop() || '').slice(0, 4).toUpperCase();
+      li.innerHTML = '<span class="ext"></span><span class="nm"><span></span><small></small></span><button type="button" aria-label="Remove file">&times;</button>';
+      li.querySelector('.ext').textContent = ext;
+      li.querySelector('.nm span').textContent = f.name;
+      li.querySelector('.nm small').textContent = fmt(f.size);
+      li.querySelector('button').addEventListener('click', function () { files.splice(i, 1); drawFiles(); render(0); });
+      ul.appendChild(li);
+    });
+    railValue(5, files.length ? files.length + ' file' + (files.length > 1 ? 's' : '') : '');
+  }
+  function addFiles(list) {
+    var err = '';
+    Array.prototype.forEach.call(list, function (f) {
+      if (!/\.(pdf|jpe?g|png)$/i.test(f.name)) { err = f.name + ' is not a PDF, JPG or PNG.'; return; }
+      if (f.size > CONFIG.maxFileMB * 1048576) { err = f.name + ' is over ' + CONFIG.maxFileMB + ' MB.'; return; }
+      if (!files.some(function (x) { return x.name === f.name && x.size === f.size; })) files.push(f);
+    });
+    $('pfFileErr').textContent = err; drawFiles(); render(0);
+  }
+  fi.addEventListener('change', function () { addFiles(fi.files); fi.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('drag'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('drag'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer) addFiles(e.dataTransfer.files); });
+
+  /* phone formatting */
+  var ph = $('pfPhone');
+  ph.addEventListener('input', function () {
+    var x = ph.value.replace(/\D/g, '').replace(/^1/, '').slice(0, 10);
+    ph.value = x.length > 6 ? '(' + x.slice(0, 3) + ') ' + x.slice(3, 6) + '-' + x.slice(6) : x.length > 3 ? '(' + x.slice(0, 3) + ') ' + x.slice(3) : x;
+  });
+
+  /* validation per step */
+  function need(el, ok) { el.classList.toggle('bad', !ok); return ok; }
+  function validate() {
+    if (cur <= 2) { var g = steps[cur].querySelector('.pf-opts'); if (!data[g.getAttribute('data-name')]) { g.querySelector('.pf-opt').focus(); return false; } return true; }
+    if (cur === 3) { data.estimated_start_date = d.value; railValue(3, d.value ? new Date(d.value + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Not sure'); return true; }
+    if (cur === 4) {
+      if (!need(z, /^\d{5}$/.test(z.value))) { $('pfZipErr').textContent = 'Enter a 5-digit ZIP code.'; z.focus(); return false; }
+      data.postal_code = z.value; railValue(4, z.value); return true;
+    }
+    if (cur === 5) { data.special_instructions = $('pfNotes').value.trim(); return true; }
+    if (cur === 6) {
+      var ok = true, msg = '';
+      [['pfCompany', 'company_name'], ['pfFirst', 'first_name'], ['pfLast', 'last_name']].forEach(function (p) {
+        var el = $(p[0]); data[p[1]] = el.value.trim(); if (!need(el, !!data[p[1]])) { ok = false; msg = 'Please fill in the highlighted fields.'; }
+      });
+      data.email = $('pfEmail').value.trim();
+      if (!need($('pfEmail'), /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email))) { ok = false; msg = msg || 'Enter a valid email address.'; }
+      data.phone = ph.value.trim();
+      if (!need(ph, ph.value.replace(/\D/g, '').length === 10)) { ok = false; msg = msg || 'Enter a 10-digit phone number.'; }
+      $('pfContactErr').textContent = msg;
+      if (!ok) { var b = steps[6].querySelector('.bad'); if (b) b.focus(); }
+      return ok;
+    }
+    return true;
+  }
+  form.querySelectorAll('input, textarea').forEach(function (el) { el.addEventListener('input', function () { el.classList.remove('bad'); }); });
+
+  function payload() {
+    var p = {};
+    Object.keys(data).forEach(function (k) { p[k] = data[k]; });
+    p.lead_source = CONFIG.leadSource;
+    p.contact_type = CONFIG.contactType;
+    p.page_url = location.href;
+    p.submitted_at = new Date().toISOString();
+    try { var q = new URLSearchParams(location.search); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) { if (q.get(k)) p[k] = q.get(k); }); } catch (e) {}
+    return p;
+  }
+  function finish(sent) {
+    $('pfDoneName').textContent = (data.first_name || 'builder') + '.';
+    var rows = [['Company', data.company_name], ['Role', data.industry], ['Project', data.project_type], ['Soundproofing', data.soundproofing],
+      ['Start date', data.estimated_start_date ? new Date(data.estimated_start_date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Not sure yet'],
+      ['Jobsite ZIP', data.postal_code], ['Plans', files.length ? files.length + ' file' + (files.length > 1 ? 's' : '') : 'To follow'], ['Contact', data.email]];
+    var s = $('pfSum'); s.innerHTML = '';
+    rows.forEach(function (r) { var dv = document.createElement('div'); dv.innerHTML = '<span></span>'; dv.firstChild.textContent = r[0]; dv.appendChild(document.createTextNode(r[1] || '')); s.appendChild(dv); });
+    $('pfPreviewNote').hidden = sent;
+    go(LAST + 1);
+    try { (window.dataLayer = window.dataLayer || []).push({ event: 'milexpro_plans_submitted', project_type: data.project_type, industry: data.industry, has_plans: files.length > 0 }); } catch (e) {}
+  }
+  function submit() {
+    var nb = $('pfNext'); nb.disabled = true; nb.firstChild.textContent = 'Sending...';
+    if (!CONFIG.endpoint) { setTimeout(function () { nb.disabled = false; finish(false); }, 600); return; }
+    var fd = new FormData();
+    var p = payload(); Object.keys(p).forEach(function (k) { fd.append(k, p[k]); });
+    files.forEach(function (f) { fd.append('plans', f, f.name); });
+    fetch(CONFIG.endpoint, { method: 'POST', body: fd })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); finish(true); })
+      .catch(function () { nb.disabled = false; render(0); $('pfContactErr').textContent = 'Something went wrong sending your plans. Please try again or call (877) 55-MILEX.'; });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    if (cur === LAST) submit(); else go(cur + 1);
+  });
+  $('pfBack').addEventListener('click', function () { if (cur > 0) go(cur - 1); });
+
+  window.__milexproPlans = { payload: payload, files: function () { return files; } };
+  render(0);
+})();
+</script>
+</section>
+
 </main>
 
 <!-- ===== FOOTER ===== -->
