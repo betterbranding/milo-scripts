@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<!-- MILO V3 | form v2 (MILEXPRO-style layout, MILO branding) | payload + routing logic identical to form.html -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Home Efficiency Scan | MILO INSULATION&trade;</title>
+  <meta name="description" content="See if your home qualifies for a free Home Efficiency Scan, a $399 value. MILO INSULATION&trade;, Nature's Very Best.">
+  <link rel="icon" type="image/png" href="https://betterbranding.github.io/milo-scripts/v3-preview/assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #0A2410;
+      --forest-2: #0F3416;
+      --panel: #0C1D10;
+      --tile: #14301A;
+      --green: #288D11;
+      --green-lite: #5FCB45;
+      --navy: #074387;
+      --orange: #FF8200;
+      --orange-hot: #E67400;
+      --sky: #50ACE1;
+      --ink: #0B140D;
+      --w72: rgba(255,255,255,.72);
+      --w55: rgba(255,255,255,.55);
+      --w14: rgba(255,255,255,.14);
+      --display: "League Spartan", "Helvetica Neue", sans-serif;
+      --body: "Nunito Sans", "Segoe UI", sans-serif;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --r: 1rem;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--forest); -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--body); font-size: 1rem; line-height: 1.55; color: #fff; background: var(--forest); -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--orange); color: var(--ink); }
+
+    .mf { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; background: linear-gradient(160deg, #071A0B 0%, var(--forest-2) 48%, #071A0B 100%); padding: 0 0 clamp(2rem, 5vw, 4rem); }
+    .mf::before { content: ""; position: absolute; right: -8vw; top: 4%; width: 46vw; height: 46vw; background: radial-gradient(circle, rgba(255,130,0,.17), transparent 65%); pointer-events: none; }
+    .mf::after { content: ""; position: absolute; left: -14vw; bottom: -10vw; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(40,141,17,.28), transparent 65%); pointer-events: none; }
+    .mf-wrap { position: relative; z-index: 1; width: min(77.5rem, calc(100% - 2.5rem)); margin-inline: auto; }
+
+    /* top bar */
+    .mf-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; }
+    .mf-top .logo { height: 2.6rem; width: auto; filter: brightness(0) invert(1); }
+    .mf-top a.tel { color: #fff; font-weight: 800; text-decoration: none; font-size: .95rem; display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border: 1px solid var(--w14); border-radius: 99rem; background: rgba(255,255,255,.05); white-space: nowrap; transition: border-color .2s, color .2s; }
+    .mf-top a.tel:hover { border-color: var(--orange); color: var(--orange); }
+    .mf-top a.tel svg { width: 1rem; height: 1rem; stroke: var(--orange); }
+
+    /* banner */
+    .mf-banner { border-radius: var(--r); overflow: hidden; border: 1px solid var(--w14); box-shadow: 0 30px 70px rgba(0,0,0,.4); margin-bottom: clamp(1.6rem, 4vw, 3rem); }
+    .mf-banner img { width: 100%; height: auto; aspect-ratio: 5 / 1; object-fit: cover; }
+
+    /* grid */
+    .mf-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+    .mf-rail { position: sticky; top: 1.5rem; }
+    .mf-eyebrow { font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+    .mf-title { font-family: var(--display); font-weight: 500; font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: .98; letter-spacing: -.02em; margin: .7rem 0 1rem; }
+    .mf-title em { font-style: normal; color: var(--orange); }
+    .mf-lede { color: var(--w72); max-width: 28rem; margin-bottom: 1.2rem; }
+    .mf-chip { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem .95rem; border-radius: 99rem; background: rgba(255,130,0,.14); border: 1px solid rgba(255,130,0,.5); color: #fff; font-weight: 800; font-size: .86rem; margin-bottom: 1.6rem; }
+    .mf-chip b { color: var(--orange); }
+    .mf-steps { list-style: none; margin: 0 0 1.6rem; border-top: 1px solid var(--w14); }
+    .mf-steps li { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: .7rem; padding: .56rem 0; border-bottom: 1px solid var(--w14); color: rgba(255,255,255,.42); font-weight: 700; font-size: .9rem; transition: color .25s; }
+    .mf-steps .n { font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: rgba(255,255,255,.3); width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; padding-top: .12em; transition: background .25s, color .25s; }
+    .mf-steps .v { font-weight: 600; font-size: .78rem; color: var(--w55); max-width: 10.5rem; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mf-steps li.cur { color: #fff; }
+    .mf-steps li.cur .n { color: var(--ink); background: var(--orange); }
+    .mf-steps li.done { color: rgba(255,255,255,.82); }
+    .mf-steps li.done .n { color: #fff; background: var(--green); }
+    .mf-call { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; padding: .95rem 1.1rem; background: rgba(255,255,255,.05); border-left: 4px solid var(--orange); border-radius: 0 .6rem .6rem 0; font-size: .92rem; color: var(--w72); }
+    .mf-call a { color: #fff; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .mf-call a:hover { color: var(--orange); }
+
+    /* card */
+    .mf-card { background: var(--panel); border: 1px solid rgba(255,255,255,.1); border-radius: var(--r); overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.45); min-height: 33rem; display: flex; flex-direction: column; }
+    .mf-bar { height: 7px; background: rgba(255,255,255,.08); }
+    .mf-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--orange)); transition: width .5s var(--ease); }
+    .mf-meta { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem clamp(1.3rem, 3.5vw, 2.8rem) 0; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--w55); }
+    .mf-meta b { color: var(--orange); }
+    .mf-body { position: relative; flex: 1; display: flex; flex-direction: column; padding: clamp(1.3rem, 3.5vw, 2.8rem); }
+    .step { display: none; flex: 1; flex-direction: column; }
+    .step.active { display: flex; animation: mfIn .45s var(--ease) both; }
+    .mf-body.back .step.active { animation-name: mfInBack; }
+    @keyframes mfIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    @keyframes mfInBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+    .mf-cat { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: .6rem; }
+    .mf-cat.green { color: var(--green-lite); }
+    .mf-q { font-family: var(--display); font-weight: 500; font-size: clamp(1.85rem, 3.3vw, 2.9rem); line-height: 1.02; letter-spacing: -.015em; margin-bottom: .7rem; text-wrap: balance; }
+    .mf-q em { font-style: normal; color: var(--orange); }
+    .mf-help { color: rgba(255,255,255,.64); margin-bottom: 1.6rem; max-width: 36rem; }
+
+    /* big option tiles */
+    .mf-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+    .mf-opts.two, .mf-opts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mf-opt { position: relative; text-align: left; background: var(--tile); color: #fff; border: 2px solid rgba(255,255,255,.12); border-radius: .9rem; padding: 1.25rem 1.2rem 1.15rem; min-height: 9.5rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; font: inherit; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; }
+    .mf-opts.four .mf-opt { min-height: 8rem; }
+    .mf-opt:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.3); }
+    .mf-opt:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .mf-opt svg.ic { width: 2.5rem; height: 2.5rem; stroke: var(--orange); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; flex: none; }
+    .mf-opt .t { display: block; font-family: var(--display); font-weight: 500; font-size: 1.4rem; line-height: 1.05; }
+    .mf-opt .d { display: block; font-size: .84rem; color: var(--w55); margin-top: .35rem; line-height: 1.35; }
+    .mf-opt .k { position: absolute; top: .8rem; right: .8rem; width: 1.6rem; height: 1.6rem; border: 1px solid rgba(255,255,255,.25); border-radius: .35rem; display: grid; place-items: center; font-size: .72rem; font-weight: 800; color: var(--w55); }
+    .mf-opt.selected { background: var(--green); border-color: #7BE061; box-shadow: 0 14px 34px rgba(40,141,17,.4); }
+    .mf-opt.selected svg.ic { stroke: #fff; }
+    .mf-opt.selected .d { color: rgba(255,255,255,.88); }
+    .mf-opt.selected .k { background: #fff; border-color: #fff; color: var(--green); font-size: 0; }
+    .mf-opt.selected .k::after { content: "\2713"; font-size: .85rem; }
+
+    /* inputs */
+    .form-grid { display: grid; gap: 0 1rem; }
+    .form-grid.two-col { grid-template-columns: 1fr 1fr; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: .42rem; }
+    .mf input[type=text], .mf input[type=email], .mf input[type=tel] { width: 100%; background: #07140A; color: #fff; border: 2px solid var(--w14); border-radius: .7rem; padding: .95rem 1rem; font: inherit; font-size: 1.05rem; color-scheme: dark; transition: border-color .2s, box-shadow .2s; }
+    .mf input::placeholder { color: rgba(255,255,255,.3); }
+    .mf input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(255,130,0,.18); }
+    .mf input.input-error { border-color: #FF5A5A; box-shadow: 0 0 0 4px rgba(255,90,90,.15); }
+    .mf input.zip-input { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: .18em; text-align: center; max-width: 18rem; padding: .8rem 1rem .6rem; }
+    .value-badge { padding: .85rem 1.1rem; border-left: 4px solid var(--orange); border-radius: 0 .6rem .6rem 0; background: rgba(255,130,0,.1); font-size: .92rem; color: rgba(255,255,255,.86); margin-bottom: 1.4rem; }
+    .value-badge b { color: var(--orange); }
+    .zip-warning { display: none; padding: .85rem 1.1rem; border-left: 4px solid var(--orange); border-radius: 0 .6rem .6rem 0; background: rgba(255,130,0,.1); font-size: .9rem; color: rgba(255,255,255,.86); margin-bottom: 1rem; }
+    .zip-warning.show { display: block; }
+    .trust-line { font-size: .84rem; color: var(--w55); margin-top: 1rem; }
+
+    /* nav row + buttons */
+    .mf-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.4rem; }
+    .mf-navline { border-top: 1px solid rgba(255,255,255,.1); margin-top: 1.8rem; }
+    .mf-back { background: none; border: 0; color: rgba(255,255,255,.65); font: inherit; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; cursor: pointer; padding: .7rem 0; }
+    .mf-back:hover { color: var(--orange); }
+    .mf-hint { font-size: .76rem; color: rgba(255,255,255,.42); margin-left: auto; }
+    .mf-hint kbd { font: inherit; font-weight: 800; border: 1px solid rgba(255,255,255,.25); border-radius: .3rem; padding: .05rem .38rem; color: rgba(255,255,255,.62); }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; background: var(--orange); color: var(--ink); border: 0; border-radius: 99rem; font: inherit; font-weight: 800; font-size: 1.05rem; padding: 1.05rem 1.9rem; cursor: pointer; text-decoration: none; box-shadow: 0 12px 28px rgba(255,130,0,.32); transition: background .2s, transform .2s, box-shadow .2s, opacity .2s; }
+    .btn-primary:hover { background: #FF9A2E; transform: translateY(-2px); }
+    .btn-primary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .btn-primary[disabled] { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-primary .btn-arrow { display: inline-block; transition: transform .2s; }
+    .btn-primary:hover .btn-arrow { transform: translateX(4px); }
+    .btn-primary .spinner { display: none; width: 1.1rem; height: 1.1rem; border: 3px solid rgba(11,20,13,.25); border-top-color: var(--ink); border-radius: 50%; animation: mfSpin .8s linear infinite; }
+    .btn-primary.loading .spinner { display: inline-block; }
+    .btn-primary.loading { cursor: wait; opacity: .8; }
+    @keyframes mfSpin { to { transform: rotate(360deg); } }
+
+    /* terminal screens */
+    .mf-tick { width: 4.4rem; height: 4.4rem; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin-bottom: 1.4rem; box-shadow: 0 0 0 10px rgba(40,141,17,.2); animation: mfPop .6s var(--ease) both; }
+    .mf-tick.navy { background: var(--navy); box-shadow: 0 0 0 10px rgba(80,172,225,.18); }
+    .mf-tick svg { width: 2.3rem; height: 2.3rem; stroke: #fff; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes mfPop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+    .mf-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.1); border-radius: .8rem; overflow: hidden; margin: 1.4rem 0; }
+    .mf-sum div { background: var(--panel); padding: .8rem 1rem; min-width: 0; overflow-wrap: anywhere; }
+    .mf-sum span { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: .15rem; }
+    .ty-list { list-style: none; display: grid; gap: .5rem; margin: 0 0 1.2rem; }
+    .ty-list li { position: relative; padding-left: 1.7rem; color: rgba(255,255,255,.82); }
+    .ty-list li::before { content: "\2713"; position: absolute; left: 0; color: var(--green-lite); font-weight: 800; }
+    .ty-phone { color: var(--w72); }
+    .ty-phone a { color: #fff; font-weight: 800; text-decoration: none; }
+    .ty-phone a:hover { color: var(--orange); }
+    .submit-note { display: none; padding: .9rem 1.1rem; border-left: 4px solid #FF5A5A; border-radius: 0 .6rem .6rem 0; background: rgba(255,90,90,.12); margin-bottom: 1.2rem; }
+    .submit-note.show { display: block; }
+    .share-confirm { display: none; color: var(--green-lite); font-weight: 800; margin-top: .8rem; }
+    .mf-testnote { display: none; margin-top: 1rem; padding: .7rem .9rem; border: 1px dashed rgba(255,255,255,.3); border-radius: .6rem; font-size: .82rem; color: var(--w55); }
+    .mf-testnote.show { display: block; }
+
+    .mf-foot { position: relative; z-index: 1; text-align: center; color: rgba(255,255,255,.42); font-size: .8rem; margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; gap: .35rem; justify-items: center; }
+    .mf-foot .lock { display: inline-flex; align-items: center; gap: .45rem; }
+    .mf-foot svg { width: .95rem; height: .95rem; stroke: var(--green-lite); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (max-width: 980px) {
+      .mf-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+      .mf-rail { position: static; }
+      .mf-steps, .mf-call, .mf-lede { display: none; }
+      .mf-title { font-size: clamp(2rem, 7.4vw, 3rem); margin-bottom: .8rem; }
+      .mf-chip { margin-bottom: 0; }
+      .mf-card { min-height: 0; }
+    }
+    @media (max-width: 620px) {
+      .mf-wrap { width: calc(100% - 1.75rem); }
+      .mf-top { padding: .85rem 0; }
+      .mf-top .logo { height: 2rem; }
+      .mf-top a.tel { font-size: .82rem; padding: .45rem .8rem; }
+      .mf-banner { margin-bottom: 1.2rem; border-radius: .7rem; }
+      .mf-opts, .mf-opts.two, .mf-opts.four { grid-template-columns: 1fr; gap: .7rem; }
+      .mf-opt, .mf-opts.four .mf-opt { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; padding: 1rem 2.9rem 1rem 1rem; }
+      .mf-opt svg.ic { width: 2.1rem; height: 2.1rem; }
+      .mf-opt .t { font-size: 1.25rem; }
+      .mf-opt .k { top: 50%; transform: translateY(-50%); font-size: 0; border-radius: 50%; }
+      .form-grid.two-col { grid-template-columns: 1fr; }
+      .mf-hint { display: none; }
+      .mf-sum { grid-template-columns: 1fr; }
+      .mf-nav .btn-primary { flex: 1; }
+      .mf input.zip-input { max-width: none; }
+    }
+    @media (min-width: 1800px) {
+      html { font-size: clamp(16px, 0.95vw, 26px); }
+      .mf-card { min-height: 36rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .step.active, .mf-tick { animation: none; }
+      .mf-bar i, .mf-opt, .btn-primary { transition: none; }
+    }
+  </style>
+</head>
+<body>
+<script>window.MILO_LOCATION = "__MILO_LOCATION__"; if (/^__/.test(window.MILO_LOCATION)) window.MILO_LOCATION = "tulia"; window.__miloTest = /[?&]test=1/.test(location.search);</script>
+
+<div class="mf">
+  <div class="mf-wrap">
+
+    <header class="mf-top">
+      <a href="https://miloinsulation.com/" aria-label="MILO INSULATION home"><img class="logo" src="https://betterbranding.github.io/milo-scripts/v3-preview/assets/logo.png" alt="MILO INSULATION" width="404" height="72"></a>
+      <a class="tel" href="tel:+18005746456"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(800) 574-MILO</a>
+    </header>
+
+    <div class="mf-banner">
+      <img src="https://betterbranding.github.io/milo-scripts/v3-preview/assets/form-banner.jpg" alt="See where your home is losing money. Free thermal attic scan, $399 value." width="1000" height="200" fetchpriority="high">
+    </div>
+
+    <div class="mf-grid">
+      <aside class="mf-rail">
+        <p class="mf-eyebrow">Texas &amp; Oklahoma homeowners</p>
+        <h1 class="mf-title">See if your home qualifies for a <em>FREE</em> Home Efficiency Scan.</h1>
+        <p class="mf-lede">A few quick taps. A local MILO INSULATION&trade; specialist will reach out to get your scan on the calendar. No obligation.</p>
+        <div class="mf-chip"><b>$399 value</b> Yours free</div>
+        <ol class="mf-steps" id="mfSteps">
+          <li><span class="n">1</span>Comfort<span class="v"></span></li>
+          <li><span class="n">2</span>Homeowner<span class="v"></span></li>
+          <li><span class="n">3</span>ZIP code<span class="v"></span></li>
+          <li><span class="n">4</span>Biggest concern<span class="v"></span></li>
+          <li><span class="n">5</span>Attic history<span class="v"></span></li>
+          <li><span class="n">6</span>Timeline<span class="v"></span></li>
+          <li><span class="n">7</span>Home size<span class="v"></span></li>
+          <li><span class="n">8</span>Address<span class="v"></span></li>
+          <li><span class="n">9</span>Contact<span class="v"></span></li>
+        </ol>
+        <div class="mf-call"><span>Prefer to talk it through?</span><a href="tel:+18005746456">(800) 574-MILO</a></div>
+      </aside>
+
+      <div class="mf-card" id="mfCard" aria-live="polite">
+        <div class="mf-bar" aria-hidden="true"><i id="mfBar"></i></div>
+        <div class="mf-meta" id="stepMeta"><span>Step <b id="mfNum">1</b> of 9</span><span id="mfLabel">Comfort</span></div>
+        <main class="mf-body" id="mfBody">
+
+          <!-- STEP 1 -->
+          <section class="step active" id="step1">
+            <p class="mf-cat">Quick question</p>
+            <h2 class="mf-q">Is your home <em>uncomfortable</em> in summer or winter?</h2>
+            <p class="mf-help">Hot spots, cold drafts, rooms that never feel right. Sound familiar?</p>
+            <div class="option-cards mf-opts two" data-field="uncomfortable">
+              <button type="button" class="option-card mf-opt" data-value="yes"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/><path d="M18 5h2M18 9h2"/></svg>
+                <span><span class="t">Yes</span><span class="d">Some rooms are always too hot or too cold</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="no"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 14.5l2 2 4-4"/></svg>
+                <span><span class="t">No</span><span class="d">My home stays comfortable year-round</span></span></button>
+            </div>
+            <div class="mf-nav"><span></span><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> <kbd>2</kbd></span></div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section class="step" id="step2">
+            <p class="mf-cat">Eligibility</p>
+            <h2 class="mf-q">Are you the <em>homeowner?</em></h2>
+            <p class="mf-help">Our free inspections are available to homeowners only.</p>
+            <div class="option-cards mf-opts two" data-field="isHomeowner">
+              <button type="button" class="option-card mf-opt" data-value="yes"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="1.6"/><path d="M12 15.6V18"/></svg>
+                <span><span class="t">Yes, I Own My Home</span><span class="d">Ready to see what's hiding in my attic</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="no"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg>
+                <span><span class="t">No, I'm Renting</span><span class="d">I'd like to share this with my landlord</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> <kbd>2</kbd></span></div>
+          </section>
+
+          <!-- STEP 2B: renter -->
+          <section class="step" id="step2b">
+            <div class="mf-tick navy"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg></div>
+            <p class="mf-cat">For renters</p>
+            <h2 class="mf-q">No worries, share this with <em>your landlord!</em></h2>
+            <p class="mf-help">Insulation upgrades can increase property value and reduce tenant complaints. Forward this page to your property owner so they can schedule a free inspection.</p>
+            <div><button type="button" class="btn-primary" id="btnShare" onclick="copyShareLink()"><span class="btn-text">Copy Link to Share</span></button></div>
+            <div class="share-confirm" id="shareConfirm">Link copied!</div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="backFromRenter()">&larr; Start Over</button></div>
+          </section>
+
+          <!-- STEP 3: ZIP -->
+          <section class="step" id="step3">
+            <p class="mf-cat">Your area</p>
+            <h2 class="mf-q">What's your <em>ZIP code?</em></h2>
+            <p class="mf-help">We'll check availability and match you with a local insulation team near you.</p>
+            <div class="form-grid"><div class="form-group">
+              <label for="earlyZip">ZIP code</label>
+              <input type="text" id="earlyZip" class="zip-input" placeholder="00000" inputmode="numeric" maxlength="5" autocomplete="postal-code">
+            </div></div>
+            <div class="trust-line">No obligation. Free inspection with zero pressure.</div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Press <kbd>Enter</kbd> to continue</span>
+              <button type="button" class="btn-primary" id="btn1" onclick="nextStep()"><span class="btn-text">Check Availability <span class="btn-arrow">&rarr;</span></span></button></div>
+          </section>
+
+          <!-- STEP 4: ZIP result -->
+          <section class="step" id="step4">
+            <div id="zipSuccess" style="display:none;">
+              <div class="mf-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <p class="mf-cat green">Great news</p>
+              <h2 class="mf-q" id="zipSuccessMsg">Great news! MILO INSULATION&trade; has openings this week in your area!</h2>
+              <p class="mf-help">Let's see if your home qualifies for a free inspection.</p>
+            </div>
+            <div id="zipNotFound" style="display:none;">
+              <p class="mf-cat">Not in your area yet</p>
+              <h2 class="mf-q">We're not currently servicing <em>your area</em></h2>
+              <p class="mf-help">But we're growing fast! Give us a call and we'll do our best to help or connect you with a location near you.</p>
+              <div><a href="tel:+18005746456" id="notInAreaPhone" class="btn-primary"><span class="btn-text">Call <span id="notInAreaPhoneText">(800) 574-MILO</span></span></a></div>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" id="zipBack" onclick="prevStep()">&larr; Back</button><span class="mf-hint" id="zipHint">Press <kbd>Enter</kbd> to continue</span>
+              <button type="button" class="btn-primary" id="zipGo" onclick="nextStep()"><span class="btn-text">Let's Go <span class="btn-arrow">&rarr;</span></span></button></div>
+          </section>
+
+          <!-- STEP 5: concern (multi) -->
+          <section class="step" id="step5">
+            <p class="mf-cat">Your priority</p>
+            <h2 class="mf-q">What's your <em>biggest concern</em> right now?</h2>
+            <p class="mf-help">Select all that apply.</p>
+            <div class="option-cards multi-select mf-opts four" data-field="topConcern">
+              <button type="button" class="option-card mf-opt" data-value="energy_bills"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></svg>
+                <span><span class="t">High Energy Bills</span><span class="d">My electric bill keeps going up</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="comfort"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/><path d="M18 5h2M18 9h2"/></svg>
+                <span><span class="t">Comfort Issues</span><span class="d">Rooms that are too hot or too cold</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="air_quality"><span class="k">3</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+                <span><span class="t">Indoor Air Quality</span><span class="d">Dust or stale air in the house</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="pests"><span class="k">4</span>
+                <svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="4" ry="6"/><path d="M12 8V5M10 3l2 2 2-2"/><path d="M8 11L4 9M8 14H3M8 17l-4 2M16 11l4-2M16 14h5M16 17l4 2"/></svg>
+                <span><span class="t">Pests &amp; Rodents</span><span class="d">Critters nesting in the attic</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Pick one or more, then <kbd>Enter</kbd></span>
+              <button type="button" class="btn-primary" id="btn6" onclick="nextStep()" disabled><span class="btn-text">Continue <span class="btn-arrow">&rarr;</span></span></button></div>
+          </section>
+
+          <!-- STEP 6: attic history -->
+          <section class="step" id="step6">
+            <p class="mf-cat">Attic history</p>
+            <h2 class="mf-q">Have you had your home <em>inspected</em> in the past 5 years?</h2>
+            <p class="mf-help">Most homeowners haven't, and that's exactly why we offer free inspections.</p>
+            <div class="option-cards mf-opts" data-field="atticInspected">
+              <button type="button" class="option-card mf-opt" data-value="yes"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M9 13l2 2 4-4"/></svg>
+                <span><span class="t">Yes</span><span class="d">I've had someone look at it recently</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="no"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+                <span><span class="t">No</span><span class="d">It's been a while, or never</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="unsure"><span class="k">3</span>
+                <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/></svg>
+                <span><span class="t">Not Sure</span><span class="d">I honestly don't know</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
+          </section>
+
+          <!-- STEP 7: timeline -->
+          <section class="step" id="step7">
+            <p class="mf-cat">Timeline</p>
+            <h2 class="mf-q">How soon are you looking to <em>address this?</em></h2>
+            <p class="mf-help">No wrong answer. We're here when you're ready.</p>
+            <div class="option-cards mf-opts" data-field="timeline">
+              <button type="button" class="option-card mf-opt" data-value="asap"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></svg>
+                <span><span class="t">As Soon as Possible</span><span class="d">I want to get this handled now</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="1to3months"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>
+                <span><span class="t">Within 1 to 3 Months</span><span class="d">Planning ahead</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="researching"><span class="k">3</span>
+                <svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+                <span><span class="t">Just Researching</span><span class="d">Exploring my options</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
+          </section>
+
+          <!-- STEP 8: home size -->
+          <section class="step" id="step8">
+            <p class="mf-cat">Home size</p>
+            <h2 class="mf-q">Roughly what is the <em>square footage</em> of your home?</h2>
+            <p class="mf-help">Helps us give you the most accurate assessment.</p>
+            <div class="option-cards mf-opts four" data-field="homeSize">
+              <button type="button" class="option-card mf-opt" data-value="under1000"><span class="k">1</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M7 14l5-4 5 4"/><path d="M8.5 13v7h7v-7"/><path d="M3 21h18"/></svg>
+                <span><span class="t">Less than 1,000 sq ft</span><span class="d">Smaller home or apartment</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="1000to2000"><span class="k">2</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M5 12l7-6 7 6"/><path d="M7 11v9h10v-9"/><path d="M11 20v-4h2v4"/><path d="M3 21h18"/></svg>
+                <span><span class="t">1,000 to 2,000 sq ft</span><span class="d">Average family home</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="2000to3000"><span class="k">3</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/><path d="M7.5 12h2M14.5 12h2"/></svg>
+                <span><span class="t">2,000 to 3,000 sq ft</span><span class="d">Larger family home</span></span></button>
+              <button type="button" class="option-card mf-opt" data-value="over3000"><span class="k">4</span>
+                <svg class="ic" viewBox="0 0 24 24"><path d="M2 12l6-5 4 3.3"/><path d="M4 11v9h16V10"/><path d="M10 10.5L16 5l6 5.5"/><path d="M14 20v-5h3v5"/><path d="M7 14h2M7 17h2"/></svg>
+                <span><span class="t">Over 3,000 sq ft</span><span class="d">Large home or estate</span></span></button>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Tap an answer, or press <kbd>1</kbd> to <kbd>4</kbd></span></div>
+          </section>
+
+          <!-- STEP 9: address -->
+          <section class="step" id="step9">
+            <p class="mf-cat">Property location</p>
+            <h2 class="mf-q">What's your <em>address?</em></h2>
+            <p class="mf-help">We use this to route the right local team to you.</p>
+            <div class="form-grid">
+              <div class="form-group"><label for="street">Street address</label>
+                <input type="text" id="street" placeholder="123 Main St" autocomplete="street-address"></div>
+              <div class="form-grid two-col">
+                <div class="form-group"><label for="city">City</label>
+                  <input type="text" id="city" placeholder="City" autocomplete="address-level2"></div>
+                <div class="form-group"><label for="state">State</label>
+                  <input type="text" id="state" placeholder="State" autocomplete="address-level1"></div>
+              </div>
+              <div class="form-group"><label for="zip">ZIP code</label>
+                <input type="text" id="zip" placeholder="ZIP Code" autocomplete="postal-code" maxlength="10" inputmode="numeric"></div>
+            </div>
+            <div class="zip-warning" id="zipWarning">We may not have a local team in your area yet, but go ahead and submit. We'll do our best to help or connect you with a nearby location.</div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button><span class="mf-hint">Press <kbd>Enter</kbd> to continue</span>
+              <button type="button" class="btn-primary" id="btn12" onclick="nextStep()"><span class="btn-text">Continue <span class="btn-arrow">&rarr;</span></span></button></div>
+          </section>
+
+          <!-- STEP 10: contact -->
+          <section class="step" id="step10">
+            <p class="mf-cat">Almost done</p>
+            <h2 class="mf-q">Confirm your info to schedule your <em>free</em> Home Efficiency Scan</h2>
+            <div class="value-badge">A <b>$399 value</b>, yours free. No SSN required. Zero impact to credit. Your info is never sold.</div>
+            <div class="form-grid two-col">
+              <div class="form-group"><label for="firstName">First name</label>
+                <input type="text" id="firstName" placeholder="First Name" autocomplete="given-name"></div>
+              <div class="form-group"><label for="lastName">Last name</label>
+                <input type="text" id="lastName" placeholder="Last Name" autocomplete="family-name"></div>
+            </div>
+            <div class="form-grid two-col">
+              <div class="form-group"><label for="email">Email address</label>
+                <input type="email" id="email" placeholder="you@email.com" autocomplete="email"></div>
+              <div class="form-group"><label for="phone">Phone number</label>
+                <input type="tel" id="phone" placeholder="(555) 123-4567" autocomplete="tel"></div>
+            </div>
+            <div class="mf-nav"><button type="button" class="mf-back" onclick="prevStep()">&larr; Back</button>
+              <button type="button" class="btn-primary" id="btnSubmit" onclick="submitForm()"><span class="btn-text">Schedule My Free Inspection <span class="btn-arrow">&rarr;</span></span><span class="spinner"></span></button></div>
+          </section>
+
+          <!-- STEP 11: thank you -->
+          <section class="step" id="step11">
+            <div class="mf-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <p class="mf-cat green">Request received</p>
+            <h2 class="mf-q">You're all set<em id="mfDoneName"></em>!</h2>
+            <p class="mf-help">Thank you for choosing MILO INSULATION&trade;. One of our insulation specialists will contact you shortly to confirm your details and get your free Home Efficiency Scan scheduled.</p>
+            <div class="submit-note" id="submitNote">We had trouble sending your info online. Please call us at <b id="submitNotePhone"></b> and we'll get your free scan scheduled right away.</div>
+            <ul class="ty-list">
+              <li>Expect a call or text within 24 hours</li>
+              <li>Your scan is valued at $399, yours free</li>
+              <li>No obligation. No pressure. Just honest answers.</li>
+            </ul>
+            <div class="mf-sum" id="mfSum"></div>
+            <p class="ty-phone" id="thankYouPhoneWrap">Questions in the meantime? Call us at <a href="#" id="thankYouPhoneLink"><span id="thankYouPhone"></span></a></p>
+            <div class="mf-testnote" id="mfTestNote">Test mode: nothing was sent to the CRM.</div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <footer class="mf-foot">
+      <div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure &amp; confidential. Your information is never shared or sold.</div>
+      <div>MILO INSULATION&trade; &middot; Nature's Very Best. &copy; 2026</div>
+    </footer>
+  </div>
+</div>
+
+<script>
+/* Presentation layer only: rail, progress, keyboard, summary. No data or routing logic lives here. */
+(function () {
+  var RAIL = { '1': 0, '2': 1, '2b': 1, '3': 2, '4': 2, '5': 3, '6': 4, '7': 5, '8': 6, '9': 7, '10': 8 };
+  var LABELS = ['Comfort', 'Homeowner', 'ZIP code', 'Biggest concern', 'Attic history', 'Timeline', 'Home size', 'Address', 'Contact'];
+  var FIELD_STEP = { 0: 'step1', 1: 'step2', 3: 'step5', 4: 'step6', 5: 'step7', 6: 'step8' };
+  var ORDER = ['1', '2', '2b', '3', '4', '5', '6', '7', '8', '9', '10', '11'];
+  var last = '1';
+  function picked(stepId) {
+    var out = [];
+    document.querySelectorAll('#' + stepId + ' .option-card.selected .t').forEach(function (t) { out.push(t.textContent); });
+    return out.join(', ');
+  }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  window.__mfStep = function (n, data) {
+    var key = String(n), done = key === '11';
+    var idx = done ? LABELS.length : RAIL[key];
+    var body = document.getElementById('mfBody');
+    if (body) body.classList.toggle('back', ORDER.indexOf(key) < ORDER.indexOf(last));
+    last = key;
+    var bar = document.getElementById('mfBar');
+    if (bar) bar.style.width = (done ? 100 : Math.round((idx / LABELS.length) * 100)) + '%';
+    var num = document.getElementById('mfNum'), lab = document.getElementById('mfLabel');
+    if (!done) { if (num) num.textContent = idx + 1; if (lab) lab.textContent = LABELS[idx]; }
+    document.querySelectorAll('#mfSteps li').forEach(function (li, i) {
+      li.classList.toggle('cur', i === idx);
+      li.classList.toggle('done', i < idx);
+      var v = li.querySelector('.v'), val = '';
+      if (i < idx) {
+        if (FIELD_STEP[i]) val = picked(FIELD_STEP[i]);
+        else if (i === 2) val = (data && data.zip) || '';
+        else if (i === 7) val = (data && data.city) || '';
+        else if (i === 8) val = (data && data.firstName) || '';
+      }
+      if (v) v.textContent = val;
+    });
+    /* ZIP result screen: hide the Let's Go button when out of area */
+    if (key === '4') {
+      var ok = document.getElementById('zipSuccess').style.display !== 'none';
+      document.getElementById('zipGo').style.display = ok ? '' : 'none';
+      document.getElementById('zipHint').style.display = ok ? '' : 'none';
+      document.getElementById('zipBack').innerHTML = ok ? '&larr; Back' : '&larr; Try a Different ZIP';
+    }
+    if (done && data) {
+      var nm = document.getElementById('mfDoneName');
+      if (nm && data.firstName) nm.textContent = ', ' + data.firstName;
+      var rows = [
+        ['Name', data.firstName + ' ' + data.lastName],
+        ['Phone', data.phone],
+        ['Address', [data.street, data.city, data.state, data.zip].filter(Boolean).join(', ')],
+        ['Biggest concern', picked('step5')],
+        ['Timeline', picked('step7')],
+        ['Home size', picked('step8')]
+      ];
+      var sum = document.getElementById('mfSum');
+      if (sum) sum.innerHTML = rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span>' + esc(r[1] || 'Not provided') + '</div>'; }).join('');
+      if (window.__miloTest) document.getElementById('mfTestNote').classList.add('show');
+    }
+    var card = document.getElementById('mfCard');
+    if (card) {
+      var r = card.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.55) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: window.pageYOffset + r.top - 14, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    /* focus first field on input steps (desktop only, avoids popping the phone keyboard) */
+    if (window.matchMedia && window.matchMedia('(min-width: 981px)').matches) {
+      var first = document.querySelector('#step' + key + ' input');
+      if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    }
+  };
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var step = document.querySelector('.step.active');
+    if (!step) return;
+    var tag = (e.target && e.target.tagName) || '';
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA';
+    if (e.key === 'Enter') {
+      if (e.target && e.target.id === 'earlyZip') return; /* handled by the form logic */
+      if (tag === 'BUTTON' || tag === 'A') return;
+      var btn = step.querySelector('.mf-nav .btn-primary');
+      if (btn && !btn.disabled && btn.style.display !== 'none') { e.preventDefault(); btn.click(); }
+      return;
+    }
+    if (!typing && /^[1-9]$/.test(e.key)) {
+      var opts = step.querySelectorAll('.option-card');
+      var o = opts[parseInt(e.key, 10) - 1];
+      if (o) { e.preventDefault(); o.click(); }
+    }
+  });
+})();
+</script>
+
+  <script>
+  (function() {
+    'use strict';
+
+    var BASE = 'https://betterbranding.github.io/milo-scripts/';
+    var TOTAL_STEPS = 10;      /* question steps 1-10; 11 is the thank-you */
+    var THANK_YOU_STEP = 11;
+    var RENTER_STEP = '2b';
+
+    // ----------- STATE -----------
+    var currentStep = 1;
+    var formData = {
+      uncomfortable: '',
+      isHomeowner: '',
+      topConcern: [],
+      atticInspected: '',
+      timeline: '',
+      homeSize: '',
+      timePreference: '',
+      street: '',
+      city: '',
+      state: '',
+      zip: '',
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: ''
+    };
+
+    // ----------- ZIP ROUTING -----------
+    var zipLookup = {};
+    var locationCache = {};
+
+    function resolveLocation(zip) {
+      if (!zip) return null;
+      var clean = zip.replace(/\D/g, '').substring(0, 5);
+      return zipLookup[clean] || null;
+    }
+
+    function fetchLocationConfig(locId) {
+      return new Promise(function(resolve) {
+        if (locationCache[locId]) { resolve(locationCache[locId]); return; }
+        fetch(BASE + 'locations/' + locId + '.json?v=' + Date.now())
+          .then(function(r) { return r.json(); })
+          .then(function(cfg) {
+            locationCache[locId] = cfg;
+            resolve(cfg);
+          })
+          .catch(function() { resolve(null); });
+      });
+    }
+
+    // ----------- META PIXEL -----------
+    var pixelsInitialized = {};
+    function ensurePixel(pixelId) {
+      if (!pixelId || window.__miloTest) return false;
+      if (!window.fbq) {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+        }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      }
+      if (!pixelsInitialized[pixelId]) {
+        fbq('init', pixelId);
+        pixelsInitialized[pixelId] = true;
+      }
+      return true;
+    }
+
+    // ----------- OPTION CARDS (auto-advance singles, toggle multi) -----------
+    document.querySelectorAll('.option-cards').forEach(function(group) {
+      var field = group.dataset.field;
+      var isMulti = group.classList.contains('multi-select');
+      group.querySelectorAll('.option-card').forEach(function(card) {
+        card.addEventListener('click', function() {
+          if (isMulti) {
+            card.classList.toggle('selected');
+            var vals = [];
+            group.querySelectorAll('.option-card.selected').forEach(function(c) { vals.push(c.dataset.value); });
+            formData[field] = vals;
+            var btn = document.getElementById('btn6');
+            if (btn) btn.disabled = vals.length === 0;
+            return;
+          }
+
+          group.querySelectorAll('.option-card').forEach(function(c) { c.classList.remove('selected'); });
+          card.classList.add('selected');
+          formData[field] = card.dataset.value;
+
+          /* Renter dead-end */
+          if (field === 'isHomeowner' && card.dataset.value === 'no') {
+            setTimeout(function() { showRenterDeadEnd(); }, 350);
+            return;
+          }
+
+          setTimeout(function() { goNext(); }, 350);
+        });
+      });
+    });
+
+    // ----------- NAVIGATION -----------
+    function updateProgress() {
+      var step = (typeof currentStep === 'string') ? TOTAL_STEPS : Math.min(currentStep, TOTAL_STEPS);
+      var pct = (currentStep === THANK_YOU_STEP)
+        ? 100
+        : Math.round(((step - 1) / TOTAL_STEPS) * 100);
+      var fillEl = document.getElementById('progressFill');
+      var numEl = document.getElementById('stepNum');
+      var pctEl = document.getElementById('stepPercent');
+      var rail = document.getElementById('progressRail');
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (numEl) numEl.textContent = (step < 10 ? '0' : '') + step;
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (rail && pct === 100) rail.classList.add('done');
+    }
+
+    function showStep(n) {
+      document.querySelectorAll('.step').forEach(function(s) { s.classList.remove('active'); });
+      var step = document.getElementById('step' + n);
+      if (step) {
+        step.classList.add('active');
+        step.style.animation = 'none';
+        void step.offsetHeight;
+        step.style.animation = '';
+      }
+      var meta = document.getElementById('stepMeta');
+      var hideMeta = (n === THANK_YOU_STEP || n === RENTER_STEP);
+      if (meta) meta.style.display = hideMeta ? 'none' : 'flex';
+      if (window.__mfStep) window.__mfStep(n, formData);
+    }
+
+    function showRenterDeadEnd() {
+      currentStep = RENTER_STEP;
+      showStep(RENTER_STEP);
+      updateProgress();
+    }
+
+    function handleZipStep() {
+      var zipEl = document.getElementById('earlyZip');
+      if (!zipEl) return;
+      var val = zipEl.value.replace(/\D/g, '');
+      if (val.length < 5) {
+        zipEl.classList.add('input-error');
+        return;
+      }
+      zipEl.classList.remove('input-error');
+      formData.zip = val.substring(0, 5);
+
+      /* Pre-fill the address-step ZIP field */
+      var addrZip = document.getElementById('zip');
+      if (addrZip) addrZip.value = formData.zip;
+
+      var locId = resolveLocation(formData.zip);
+      var successDiv = document.getElementById('zipSuccess');
+      var notFoundDiv = document.getElementById('zipNotFound');
+
+      if (locId) {
+        fetchLocationConfig(locId).then(function(cfg) {
+          var biz = (cfg && cfg.businessName) ? cfg.businessName : 'MILO Insulation';
+          var msgEl = document.getElementById('zipSuccessMsg');
+          if (msgEl) msgEl.textContent = 'Great news! ' + biz + ' has openings this week in your area!';
+          if (successDiv) successDiv.style.display = 'block';
+          if (notFoundDiv) notFoundDiv.style.display = 'none';
+          currentStep = 4;
+          showStep(4);
+          updateProgress();
+        });
+      } else {
+        /* Not in service area: dead end with phone */
+        var fallbackLocId = window.MILO_LOCATION || 'tulia';
+        fetchLocationConfig(fallbackLocId).then(function(cfg) {
+          var phone = (cfg && (cfg.phoneDisplay || cfg.phone)) || '(800) 574-MILO';
+          var phoneTel = (cfg && cfg.phoneTel) || '+18005746456';
+          var phoneLink = document.getElementById('notInAreaPhone');
+          var phoneText = document.getElementById('notInAreaPhoneText');
+          if (phoneText) phoneText.textContent = phone;
+          if (phoneLink) phoneLink.href = 'tel:' + phoneTel;
+          if (successDiv) successDiv.style.display = 'none';
+          if (notFoundDiv) notFoundDiv.style.display = 'block';
+          currentStep = 4;
+          showStep(4);
+          var meta = document.getElementById('stepMeta');
+          if (meta) meta.style.display = 'none';
+        });
+      }
+    }
+
+    function goNext() {
+      if (currentStep === 3) { handleZipStep(); return; }
+      if (currentStep === 9 && !validateAddress()) return;
+      currentStep++;
+      showStep(currentStep);
+      updateProgress();
+    }
+
+    function goPrev() {
+      if (typeof currentStep === 'string') {
+        /* From renter dead-end back to step 2 */
+        currentStep = 2;
+        showStep(2);
+        updateProgress();
+        return;
+      }
+      if (currentStep === 4) {
+        currentStep = 3;
+        showStep(3);
+        updateProgress();
+        return;
+      }
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+        updateProgress();
+      }
+    }
+
+    function validateAddress() {
+      var fields = ['street', 'city', 'state', 'zip'];
+      var valid = true;
+      fields.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (!el.value.trim()) {
+          el.classList.add('input-error');
+          valid = false;
+        } else {
+          el.classList.remove('input-error');
+        }
+      });
+      if (valid) {
+        formData.street = document.getElementById('street').value.trim();
+        formData.city = document.getElementById('city').value.trim();
+        formData.state = document.getElementById('state').value.trim();
+        formData.zip = document.getElementById('zip').value.trim();
+
+        var locId = resolveLocation(formData.zip);
+        var warn = document.getElementById('zipWarning');
+        if (!locId && warn) {
+          warn.classList.add('show');
+          /* Still allow proceeding: lead goes to fallback location */
+        } else if (warn) {
+          warn.classList.remove('show');
+        }
+      }
+      return valid;
+    }
+
+    function copyLink() {
+      var url = window.location.href;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url);
+      } else {
+        var t = document.createElement('textarea');
+        t.value = url;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+      }
+      var confirmEl = document.getElementById('shareConfirm');
+      if (confirmEl) {
+        confirmEl.style.display = 'block';
+        setTimeout(function() { confirmEl.style.display = 'none'; }, 2000);
+      }
+    }
+
+    function backToStart() {
+      currentStep = 1;
+      document.querySelectorAll('#step2 .option-card').forEach(function(c) { c.classList.remove('selected'); });
+      formData.isHomeowner = '';
+      formData.uncomfortable = '';
+      document.querySelectorAll('#step1 .option-card').forEach(function(c) { c.classList.remove('selected'); });
+      showStep(1);
+      updateProgress();
+    }
+
+    function validateContact() {
+      var fields = ['firstName', 'lastName', 'email', 'phone'];
+      var valid = true;
+      fields.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (!el.value.trim()) {
+          el.classList.add('input-error');
+          valid = false;
+        } else {
+          el.classList.remove('input-error');
+        }
+      });
+      var emailEl = document.getElementById('email');
+      if (emailEl && emailEl.value.trim() && emailEl.value.indexOf('@') === -1) {
+        emailEl.classList.add('input-error');
+        valid = false;
+      }
+      if (valid) {
+        formData.firstName = document.getElementById('firstName').value.trim();
+        formData.lastName = document.getElementById('lastName').value.trim();
+        formData.email = document.getElementById('email').value.trim();
+        formData.phone = document.getElementById('phone').value.trim();
+      }
+      return valid;
+    }
+
+    // ----------- PHONE FORMATTING -----------
+    var phoneEl = document.getElementById('phone');
+    if (phoneEl) {
+      phoneEl.addEventListener('input', function(e) {
+        var x = e.target.value.replace(/\D/g, '').substring(0, 10);
+        if (x.length > 6) {
+          e.target.value = '(' + x.substring(0,3) + ') ' + x.substring(3,6) + '-' + x.substring(6);
+        } else if (x.length > 3) {
+          e.target.value = '(' + x.substring(0,3) + ') ' + x.substring(3);
+        } else if (x.length > 0) {
+          e.target.value = '(' + x;
+        }
+      });
+    }
+
+    document.querySelectorAll('input').forEach(function(input) {
+      input.addEventListener('focus', function() { input.classList.remove('input-error'); });
+    });
+
+    /* Enter key advances on ZIP step */
+    var earlyZipEl = document.getElementById('earlyZip');
+    if (earlyZipEl) {
+      earlyZipEl.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); goNext(); }
+      });
+    }
+
+    // ----------- SUBMIT -----------
+    function doSubmit() {
+      if (!validateContact()) return;
+
+      var btn = document.getElementById('btnSubmit');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      var locId = resolveLocation(formData.zip);
+      var fallbackLocId = window.MILO_LOCATION || 'tulia';
+      var targetLocId = locId || fallbackLocId;
+
+      fetchLocationConfig(targetLocId).then(function(locCfg) {
+        var webhookUrl = (locCfg && locCfg.webhookUrl) ? locCfg.webhookUrl : '';
+        if (window.__miloTest) webhookUrl = '';
+
+        var payload = {
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          name: formData.firstName + ' ' + formData.lastName,
+          email: formData.email,
+          phone: formData.phone.replace(/\D/g, ''),
+          address1: formData.street,
+          city: formData.city,
+          state: formData.state,
+          postalCode: formData.zip,
+          uncomfortable: formData.uncomfortable,
+          isHomeowner: formData.isHomeowner,
+          topConcern: Array.isArray(formData.topConcern) ? formData.topConcern.join(', ') : formData.topConcern,
+          atticInspected: formData.atticInspected,
+          timeline: formData.timeline,
+          homeSize: formData.homeSize,
+          timePreference: formData.timePreference,
+          source: 'Website',
+          leadSource: 'Website',
+          formName: 'Free Home Efficiency Scan',
+          locationId: targetLocId,
+          ghlLocationId: locCfg ? locCfg.ghlLocationId : '',
+          repName: locCfg ? locCfg.rep : '',
+          repUserId: locCfg ? locCfg.repUserId : '',
+          businessName: locCfg ? locCfg.businessName : '',
+          zipResolved: !!locId,
+          submittedAt: new Date().toISOString()
+        };
+
+        var submitPromise;
+        if (webhookUrl) {
+          submitPromise = fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function(res) {
+            if (!res.ok) { throw new Error('Webhook HTTP ' + res.status); }
+            return true;
+          }).catch(function(err) {
+            console.warn('Webhook POST error:', err);
+            return false;
+          });
+        } else {
+          console.warn('No webhook URL configured for location:', targetLocId);
+          submitPromise = Promise.resolve(true);
+        }
+
+        submitPromise.then(function(sent) {
+          btn.classList.remove('loading');
+          currentStep = THANK_YOU_STEP;
+          showStep(THANK_YOU_STEP);
+          updateProgress();
+
+          /* Populate phone */
+          var phone = (locCfg && (locCfg.phoneDisplay || locCfg.phone)) || '(800) 574-MILO';
+          var phoneTel = (locCfg && locCfg.phoneTel) || '+18005746456';
+          var phoneSpan = document.getElementById('thankYouPhone');
+          var phoneLink = document.getElementById('thankYouPhoneLink');
+          var phoneWrap = document.getElementById('thankYouPhoneWrap');
+          if (phone) {
+            if (phoneSpan) phoneSpan.textContent = phone;
+            if (phoneLink) phoneLink.href = 'tel:' + phoneTel;
+          } else if (phoneWrap) {
+            phoneWrap.style.display = 'none';
+          }
+
+          /* Graceful failure: prompt a call */
+          if (!sent) {
+            var note = document.getElementById('submitNote');
+            var notePhone = document.getElementById('submitNotePhone');
+            if (notePhone) notePhone.textContent = phone || '(800) 574-MILO';
+            if (note) note.classList.add('show');
+          }
+
+          /* Meta Pixel: Lead */
+          if (locCfg && locCfg.metaPixelId && ensurePixel(locCfg.metaPixelId)) {
+            fbq('track', 'PageView');
+            fbq('track', 'Lead');
+          }
+        });
+      });
+    }
+
+    // ----------- EXPOSE GLOBALS -----------
+    window.nextStep = goNext;
+    window.prevStep = goPrev;
+    window.submitForm = doSubmit;
+    window.copyShareLink = copyLink;
+    window.backFromRenter = backToStart;
+
+    // ----------- BOOT -----------
+    function boot() {
+      /* ZIP lookup */
+      fetch(BASE + 'zip-lookup.json?v=' + Date.now())
+        .then(function(r) { return r.json(); })
+        .then(function(data) { zipLookup = data || {}; })
+        .catch(function() { zipLookup = {}; });
+
+      /* Warm the default location config; fire pixel PageView if configured */
+      var fallbackLocId = window.MILO_LOCATION || 'tulia';
+      fetchLocationConfig(fallbackLocId).then(function(cfg) {
+        if (cfg && cfg.metaPixelId && ensurePixel(cfg.metaPixelId)) {
+          fbq('track', 'PageView');
+        }
+      });
+
+      updateProgress();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  })();
+  </script>
+
+<script>if (window.__mfStep) window.__mfStep(1, null);</script>
+</body>
+</html>
