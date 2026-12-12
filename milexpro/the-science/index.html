@@ -2008,7 +2008,7 @@ sup.tm.tm-orange { color: var(--orange); }
         <article class="tile reveal">
           <span class="tile-mark" aria-hidden="true">&#8595;</span>
           <h3>Conduction</h3>
-          <p>Heat passing through solid material. Air is one of the worst heat conductors in nature, and every Thermal Puff&trade; traps thousands of microscopic pockets of it, so heat has almost nothing solid to travel through.</p>
+          <p>Heat moving through a material by direct contact. Still air is an excellent thermal insulator. MILEXPRO&trade; patented Thermal Puff&trade; Technology traps air in small pockets, helping slow heat transfer through the insulation.</p>
         </article>
         <article class="tile reveal">
           <span class="tile-mark" aria-hidden="true">&#8634;</span>
@@ -2143,6 +2143,11 @@ sup.tm.tm-orange { color: var(--orange); }
      PAGE: PARTNER WITH US
      ============================================================ -->
 
+<!-- ============================================================
+     PAGE: SUBMIT YOUR PLANS (multi-step builder form, 12/10/26)
+     Submission endpoint not wired yet (GHL fields + JobNimbus mapping pending).
+     ============================================================ -->
+
 </main>
 
 <!-- ===== FOOTER ===== -->
@@ -2194,7 +2199,7 @@ sup.tm.tm-orange { color: var(--orange); }
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PAGES = ['home', 'milex', 'science', 'envelope', 'compliance', 'partner'];
+  const PAGES = ['home', 'milex', 'science', 'envelope', 'compliance', 'partner', 'plans'];
   // Multi-page (GHL) build sets <html data-static-page="...">; nav links are real URLs there.
   const STATIC_PAGE = document.documentElement.getAttribute('data-static-page');
 
